@@ -31,6 +31,7 @@ export const projects = [
     tools: ['Vue 3', 'Element Plus', 'ECharts', 'SCSS'],
     image: '/images/dev-dashboard-main.png',
     images: ['/images/dev-dashboard-main.png', '/images/dev-dashboard-drag.png'],
+    link: 'https://heralife.github.io/portfolio/prosite/',
     year: '2026',
   },
   {
