@@ -113,18 +113,18 @@ export const projects = [
   {
     id: 6, category: 'package',
     title: '패턴 디자인 3종',
-    desc: '꽃잎 아이콘 패턴, 방향 반복 패턴, 요소 중심 아이콘 패턴 디자인.',
+    desc: '별자리 3단요 패턴, 친환경 전통대나무 패턴, 로고를 활용한 매트리스 커버 패턴 디자인.',
     tools: ['Illustrator'],
     image: '/images/pattern-design.png',
-    year: '2020',
+    year: '2015',
   },
   {
     id: 7, category: 'print',
     title: '메티스 리플렛',
-    desc: '비폴드 · 트라이폴드 리플렛 2종 — 수상 인증 디자인 포함.',
+    desc: '메티스 전자동 도어스토퍼 리플렛 2종 — COEX 행사용 3단 리플렛과 제품 소개 리플렛.',
     tools: ['InDesign', 'Illustrator'],
     image: '/images/anc-leaflet.png',
-    year: '2019',
+    year: '2014',
   },
   {
     id: 8, category: 'print',
