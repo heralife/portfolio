@@ -104,8 +104,8 @@ export const projects = [
   },
   {
     id: 5, category: 'package',
-    title: '캐리 퀴잘놀기 패키지',
-    desc: '어린이 완구·교구 패키지 디자인 — 귀여운 동물 캐릭터 일러스트 적용.',
+    title: '유아 취침놀이 침구 패턴 디자인',
+    desc: '유아 취침놀이 학습 침구 제품 — 12간지 동물 캐릭터 일러스트로 침구 패턴을 디자인하고, 제품 소개 상세 페이지를 구성.',
     tools: ['Illustrator', 'Photoshop'],
     image: '/images/package-design.png',
     year: '2020',
