@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MH">
+  <!-- 로고(MH.)와 같은 구성: 둥근 사각 타일 + 흰 MH + 보라 점.
+       글자는 폰트에 의존하지 않도록 모양(path)으로 그렸고, 타일은 진한 남색이라 라이트/다크 브라우저 탭 어디서나 보인다. -->
+  <rect width="64" height="64" rx="14" fill="#0d1117"/>
+  <path fill="#ffffff" d="M8 44V20h4.8l5.2 11.6L23.2 20H28v24h-4.6V29.6l-3.8 8.6h-3.2l-3.8-8.6V44z"/>
+  <path fill="#ffffff" d="M31 20h4.6v9.4h8.8V20H49v24h-4.6v-10.2h-8.8V44H31z"/>
+  <circle cx="55" cy="41.6" r="3.6" fill="#9b6dff"/>
+</svg>
