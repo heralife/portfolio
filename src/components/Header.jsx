@@ -38,7 +38,7 @@ export default function Header() {
   return (
     <Nav $scrolled={scrolled}>
       <Inner>
-        <Logo onClick={() => scrollTo('hero')}>MH<Dot>.</Dot></Logo>
+        <Logo onClick={() => scrollTo('hero')}><LogoM>M</LogoM><LogoH>H</LogoH></Logo>
 
         <Links>
           {navLinks.map(l => (
@@ -82,10 +82,12 @@ const Inner = styled.div`
   display: flex; align-items: center; justify-content: space-between;
 `
 const Logo = styled.button`
-  font-size: 1.3rem; font-weight: 700; letter-spacing: -0.5px; font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 700; letter-spacing: -0.06em; font-family: var(--font-display);
   color: var(--text); background: none; cursor: pointer;
 `
-const Dot = styled.span`color: var(--accent);`
+// 두 색 모노그램: M은 Design(보라), H는 Code(초록). 첫 화면 문구의 색과 같다.
+const LogoM = styled.span`color: var(--accent);`
+const LogoH = styled.span`color: var(--code);`
 
 const Links = styled.nav`
   display: flex; gap: 2rem;
