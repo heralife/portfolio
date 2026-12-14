@@ -146,10 +146,12 @@ export function Topbar({ title, children }) {
 }
 
 /* Card — 목록 카드 */
-export function ListingCard({ title, desc, meta = [], action = 'View listing details' }) {
+export function ListingCard({ title, desc, image, meta = [], action = 'View listing details' }) {
   return (
     <article className="dk-card">
-      <div className="dk-card__media" />
+      {image
+        ? <img className="dk-card__media" src={image} alt={`${title} 그림`} />
+        : <div className="dk-card__media" />}
       <div>
         <h3 className="dk-card__title">{title}</h3>
         <p className="dk-card__desc">{desc}</p>

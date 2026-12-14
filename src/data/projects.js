@@ -27,7 +27,7 @@ export const projects = [
   {
     id: 22, category: 'dashboard', also: ['dev'],
     title: 'Figma → React 업무 화면 컴포넌트 (Dashboard UI Kit)',
-    desc: 'Figma Community의 Dashboard UI Kit 파일을 Figma API로 읽어 색상 팔레트 50단계와 컴포넌트 상태값을 디자인 토큰과 React 컴포넌트(Sidebar · Topbar · Button · Search · Badge · Progress · Avatar · Metric Card · Checkbox · Table · Card)로 옮기고, 완성 화면(Dashboard · Team)까지 조립했습니다. 구현은 Claude Code(AI 코딩 에이전트)에 지시해 진행했고, 원본의 사진은 쓰지 않고 이니셜 아바타로 대체했습니다.',
+    desc: 'Figma Community의 Dashboard UI Kit 파일을 Figma API로 읽어 색상 팔레트 50단계와 컴포넌트 상태값을 디자인 토큰과 React 컴포넌트(Sidebar · Topbar · Button · Search · Badge · Progress · Avatar · Metric Card · Checkbox · Table · Card)로 옮기고, 완성 화면(Dashboard · Team)까지 조립했습니다. 구현은 Claude Code(AI 코딩 에이전트)에 지시해 진행했고, 원본의 사진은 쓰지 않고 이니셜 아바타와 직접 그린 그림으로 대체했습니다.',
     tools: ['React', 'Vite', 'CSS Variables', 'Figma API', 'Claude Code'],
     image: '/images/dev-dashboard-kit.png',
     link: '/dashboard-kit',

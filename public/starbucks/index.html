@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=1280" />
 
   <title>스타벅스 클론 코딩 연습 (개인 작업)</title>
   <meta name="robots" content="noindex" />
@@ -38,6 +38,8 @@
     .practice-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; padding: 9px 12px;
       background: rgba(0,0,0,.82); color: #fff; font-size: 13px; text-align: center; }
     #to-top { margin-bottom: 34px; }
+    /* 터치 기기에서는 화면 전체가 축소돼 보이므로 안내 글씨를 키운다. */
+    @media (pointer: coarse) { .practice-bar { font-size: 32px; padding: 18px 12px; } footer { padding-bottom: 72px; } #to-top { margin-bottom: 72px; } header .badges { display: none; } section { overflow-x: clip; } }
     footer { padding-bottom: 36px; }
   </style>
 </head>

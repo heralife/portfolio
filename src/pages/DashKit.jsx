@@ -7,6 +7,9 @@ import {
   Button, SearchInput, Badge, ProgressBar, Avatar, AvatarStack, MetricCard, Checkbox,
   Sidebar, Topbar, ListingCard, UserCard, Table, Company, Icon,
 } from '../dash-kit/components'
+import bostonImg from '../dash-kit/img/boston.svg'
+import miamiImg from '../dash-kit/img/miami.svg'
+import newyorkImg from '../dash-kit/img/newyork.svg'
 
 const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: 'tab' },
@@ -70,7 +73,7 @@ export default function DashKit() {
           완성 화면(Dashboard · Team)까지 조립했습니다. 구현은 Claude Code(AI 코딩 에이전트)에 지시해 진행했습니다.
         </p>
         <p style={{ color: 'var(--text-muted)', fontSize: '.8rem', marginBottom: '2rem' }}>
-          원본 디자인: &lsquo;Dashboard UI Kit + Design System (Community)&rsquo; — Figma Community 무료 파일. 원본의 사진은 사용하지 않고 이니셜 아바타로 대체했습니다. 원본 폰트(General Sans)는 시스템 폰트로 대체했습니다.
+          원본 디자인: &lsquo;Dashboard UI Kit + Design System (Community)&rsquo; — Figma Community 무료 파일. 원본의 사진은 사용하지 않고, 인물은 이니셜 아바타로, 집은 직접 그린 그림으로 대체했습니다. 원본 폰트(General Sans)는 시스템 폰트로 대체했습니다.
         </p>
 
         <div className="dk" style={{ background: '#fff', borderRadius: 16, boxShadow: 'var(--shadow-lg)', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
@@ -93,9 +96,9 @@ export default function DashKit() {
                     <SearchInput placeholder="Try ‘Miami beachhouse’" aria-label="검색" />
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 16 }}>
-                    <ListingCard title="Boston family home" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
-                    <ListingCard title="Miami beach house" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
-                    <ListingCard title="New York Townhouse" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
+                    <ListingCard image={bostonImg} title="Boston family home" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
+                    <ListingCard image={miamiImg} title="Miami beach house" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
+                    <ListingCard image={newyorkImg} title="New York Townhouse" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
                   </div>
                 </div>
               </div>
