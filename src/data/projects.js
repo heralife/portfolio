@@ -109,6 +109,15 @@ export const projects = [
     year: '2023',
   },
   {
+    id: 24, category: 'dev',
+    title: '스타벅스 웹사이트 (개인 작업)',
+    desc: '혼자 만든 개인 작업 — 스타벅스 코리아 웹사이트 클론 코딩 연습. HTML·CSS·JavaScript로 메인 화면을 만들고, GSAP·Swiper·ScrollMagic으로 슬라이드와 스크롤 애니메이션을 넣었습니다.',
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'GSAP', 'Swiper'],
+    image: '/images/dev-starbucks.png',
+    link: 'https://heralife.github.io/portfolio/starbucks/',
+    year: '2021',
+  },
+  {
     id: 1, category: 'website',
     title: '메카테크놀로지 홈페이지',
     desc: 'HTML5 반응형 전체 사이트 퍼블리싱. 메인 히어로, Success Story 타임라인, 지도 연동, 푸터 구성.',
