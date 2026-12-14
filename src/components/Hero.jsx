@@ -79,9 +79,9 @@ const pulse = keyframes`0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;tran
 const bob = keyframes`0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-8px)}`
 
 const Section = styled.section`
-  position: relative; overflow: hidden; min-height: 100vh;
+  position: relative; overflow: hidden; min-height: min(100vh, 760px);
   display: flex; align-items: center;
-  padding: 120px 2rem 80px;
+  padding: 110px 2rem 48px;
 `
 const Grid = styled.div`
   position: absolute; inset: 0; pointer-events: none;
@@ -90,7 +90,7 @@ const Grid = styled.div`
   mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%);
 `
 const Inner = styled.div`
-  position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto;
+  position: relative; z-index: 1; width: 100%; max-width: 1136px; margin: 0 auto;
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center;
   @media (max-width: 960px) { grid-template-columns: 1fr; }
 `

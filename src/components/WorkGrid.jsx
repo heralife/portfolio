@@ -48,7 +48,7 @@ const fadeUp = keyframes`
 `
 
 const Section = styled.section`
-  padding: 120px 2rem;
+  padding: 72px 2rem;
   max-width: 1200px; margin: 0 auto;
 `
 const SectionLabel = styled.p`

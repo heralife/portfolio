@@ -131,10 +131,10 @@ export default function About() {
 
 const Section = styled.section`
   background: var(--bg-alt);
-  padding: 120px 2rem;
+  padding: 72px 2rem;
 `
 const Inner = styled.div`
-  max-width: 1200px; margin: 0 auto;
+  max-width: 1136px; margin: 0 auto;
   display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
   @media (max-width: 900px) { grid-template-columns: 1fr; gap: 3rem; }
 `

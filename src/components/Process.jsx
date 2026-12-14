@@ -159,7 +159,7 @@ export default function Process() {
   )
 }
 
-const Section = styled.section`padding: 110px 2rem; max-width: 1200px; margin: 0 auto;`
+const Section = styled.section`padding: 72px 2rem; max-width: 1200px; margin: 0 auto;`
 const Label = styled.p`font: 500 .8rem var(--font-mono); color: var(--code); margin-bottom: .6rem;`
 const Title = styled.h2`
   font: 700 clamp(2rem, 5vw, 3.4rem) var(--font-display); letter-spacing: -2px;

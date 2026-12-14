@@ -89,9 +89,9 @@ export default function Contact() {
   )
 }
 
-const Section = styled.section`padding: 120px 2rem;`
+const Section = styled.section`padding: 72px 2rem;`
 const Inner = styled.div`
-  max-width: 1100px; margin: 0 auto;
+  max-width: 1136px; margin: 0 auto;
   display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start;
   @media (max-width: 768px) { grid-template-columns: 1fr; gap: 3rem; }
 `

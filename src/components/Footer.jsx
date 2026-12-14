@@ -22,7 +22,7 @@ const Foot = styled.footer`
   padding: 2rem;
 `
 const Inner = styled.div`
-  max-width: 1200px; margin: 0 auto;
+  max-width: 1136px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
 `
 const Logo = styled.p`font-size:1.2rem;font-weight:900;`
