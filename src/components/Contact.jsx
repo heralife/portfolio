@@ -43,7 +43,7 @@ export default function Contact() {
               <HiMail size={20} />
               <span>heralife@nate.com</span>
             </LinkItem>
-            <LinkItem href="https://github.com/heralife" target="_blank" rel="noopener">
+            <LinkItem href="https://github.com/heralife?tab=repositories" target="_blank" rel="noopener">
               <SiGithub size={20} />
               <span>github.com/heralife</span>
               <HiExternalLink size={14} />

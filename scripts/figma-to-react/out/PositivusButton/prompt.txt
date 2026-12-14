@@ -1,0 +1,30 @@
+아래 Figma 컴포넌트를 React 컴포넌트로 만들어 주세요.
+
+규칙
+- 함수 이름은 PositivusButton, default export. CSS 파일은 './PositivusButton.css'를 import.
+- 클래스 접두어는 gen-.
+- 색상은 아래 토큰에 같은 값이 있으면 CSS 변수를 쓰고, 없으면 Figma 값을 그대로 씁니다.
+- Figma의 variant는 props로 구현합니다. State처럼 상태를 뜻하는 값은 CSS(:hover, :active, :focus-visible, :disabled)로 구현합니다.
+- 로딩 상태가 있다면 마우스와 키보드 모두 눌리지 않아야 합니다.
+- 버튼이면 children과 나머지 HTML 속성을 그대로 전달하고, 글자 길이에 따라 너비가 늘어나게 합니다.
+- 키보드 포커스 표시는 항상 넣습니다.
+- Figma 데이터에 없는 디자인 값은 지어내지 않습니다.
+- 답은 jsx 코드 블록 하나와 css 코드 블록 하나만 출력합니다.
+
+토큰 (선언된 클래스 안에서 유효)
+/* Positivus Landing Page (Figma Community) — Figma API로 읽은 값 */
+.pv {
+  --pv-green: #b9ff66;
+  --pv-dark: #191a23;
+  --pv-grey: #f3f3f3;
+  --pv-black: #000000;
+  --pv-white: #ffffff;
+  --pv-line-dark: #292a32;
+  --pv-font: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --pv-radius: 14px;
+  --pv-radius-card: 45px;
+}
+
+
+Figma 데이터
+{"name":"Button","type":"COMPONENT_SET","size":[176,284],"strokes":["#9747ff"],"strokeWeight":1,"radius":5,"children":[{"name":"Property 1=Button primary","type":"COMPONENT","size":[123,68],"fills":["#191a23"],"radius":14,"layout":"HORIZONTAL","padding":[20,35,20,35],"gap":10,"children":[{"name":"Label","type":"TEXT","size":[53,28],"fills":["#ffffff"],"text":"Label","font":{"size":20,"weight":400,"lineHeight":28}}]},{"name":"Property 1=Button tertiary","type":"COMPONENT","size":[123,68],"fills":["#b9ff66"],"radius":14,"layout":"HORIZONTAL","padding":[20,35,20,35],"gap":10,"children":[{"name":"Label","type":"TEXT","size":[53,28],"fills":["#000000"],"text":"Label","font":{"size":20,"weight":400,"lineHeight":28}}]},{"name":"Property 1=Button secondary","type":"COMPONENT","size":[123,68],"strokes":["#191a23"],"strokeWeight":1,"radius":14,"layout":"HORIZONTAL","padding":[20,35,20,35],"gap":10,"children":[{"name":"Label","type":"TEXT","size":[53,28],"fills":["#000000"],"text":"Label","font":{"size":20,"weight":400,"lineHeight":28}}]}]}

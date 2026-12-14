@@ -1,0 +1,41 @@
+/* Airbnb UI Kit (Community) — Figma API로 읽은 값을 그대로 옮긴 디자인 토큰
+   file: Qc9AxWOuYHN5JYCWr3CRFp · Colors / Typography / Elevation 페이지 */
+.fk {
+  /* Shades */
+  --fk-white: #ffffff;
+  --fk-ink: #222222;
+  --fk-ink-5: #2222220d;
+  --fk-ink-30: #2222224d;
+  /* Primary */
+  --fk-primary-1: #f6475f;
+  --fk-primary-2: #ff385c;
+  /* Accent */
+  --fk-accent-1: #f6d7df;
+  --fk-accent-2: #d03660;
+  /* Error */
+  --fk-error-1: #fef8f6;
+  --fk-error-2: #c13515;
+  /* Etc */
+  --fk-discount: #008a05;
+  --fk-link: #004cc4;
+  /* Neutrals */
+  --fk-n1: #f7f7f7;
+  --fk-n2: #ebebeb;
+  --fk-n3: #dddddd;
+  --fk-n4: #d3d3d3;
+  --fk-n5: #c2c2c2;
+  --fk-n6: #b0b0b0;
+  --fk-n7: #717171;
+  --fk-n8: #5e5e5e;
+  /* Elevation */
+  --fk-shadow-1: 0 4px 18px #0000002b;
+  --fk-shadow-2: 0 1px 5px #00000030;
+  --fk-shadow-3: 0 6px 16px #0000001f;
+  /* Typography — 원본 폰트는 SF Pro(굵기 590). 웹에서는 시스템 폰트로 대체하고 굵기는 600을 쓴다. */
+  --fk-font: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --fk-w-regular: 400;
+  --fk-w-semibold: 600;
+  /* Radius */
+  --fk-radius: 8px;
+  --fk-radius-pill: 500px;
+}

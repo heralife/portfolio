@@ -1,0 +1,23 @@
+/* Dashboard UI Kit + Design System (Community) — Figma API로 읽은 값을 그대로 옮긴 디자인 토큰
+   file: G2gbwkBaaexqivP6DzWjF6 · Foundations(Colors / Typography) + Components */
+.dk {
+  /* Grey */
+  --dk-grey-50:#fafafa; --dk-grey-100:#f1f1f1; --dk-grey-200:#eaecee; --dk-grey-300:#d6dade; --dk-grey-400:#a8b0b9;
+  --dk-grey-500:#717d8a; --dk-grey-600:#4f5b67; --dk-grey-700:#373f47; --dk-grey-800:#242d35; --dk-grey-900:#0c1116;
+  /* Blue (Primary) */
+  --dk-blue-50:#f7f7fb; --dk-blue-100:#d8d8fe; --dk-blue-200:#b3b3fd; --dk-blue-300:#8484f8; --dk-blue-400:#6e6ef7;
+  --dk-blue-500:#4040f2; --dk-blue-600:#3333d1; --dk-blue-700:#2323be; --dk-blue-800:#181894; --dk-blue-900:#0d0d54;
+  /* Red */
+  --dk-red-50:#fff4ec; --dk-red-100:#ffe8d7; --dk-red-200:#ffccb0; --dk-red-300:#ffa988; --dk-red-400:#ff886b;
+  --dk-red-500:#ff513a; --dk-red-600:#db302a; --dk-red-700:#b71d23; --dk-red-800:#931222; --dk-red-900:#7a0b21;
+  /* Green */
+  --dk-green-50:#f6fff0; --dk-green-100:#e6fbd9; --dk-green-200:#c9f8b4; --dk-green-300:#a0ec8a; --dk-green-400:#79d969;
+  --dk-green-500:#44c13c; --dk-green-600:#2ba52e; --dk-green-700:#1e8a29; --dk-green-800:#0f5b1d; --dk-green-900:#073e16;
+  /* Yellow */
+  --dk-yellow-50:#fffeec; --dk-yellow-100:#fff9cf; --dk-yellow-200:#fff19f; --dk-yellow-300:#ffe86f; --dk-yellow-400:#ffde4b;
+  --dk-yellow-500:#ffcf0f; --dk-yellow-600:#dbad0a; --dk-yellow-700:#b78d07; --dk-yellow-800:#7b5c03; --dk-yellow-900:#4f3903;
+  /* Typography — 원본 폰트는 General Sans(600/400). 웹에서는 시스템 폰트로 대체한다. */
+  --dk-font: 'General Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --dk-radius: 12px;
+  --dk-radius-pill: 32px;
+}

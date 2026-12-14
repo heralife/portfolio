@@ -1,16 +1,24 @@
-# React + Vite
+# 명현화 포트폴리오
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React / Vue Publisher & UI/UX Designer 포트폴리오 사이트입니다.
 
-Currently, two official plugins are available:
+**[사이트 보기](https://heralife.github.io/portfolio/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 볼거리
 
-## React Compiler
+- Figma → React 변환 도구 (LLM 활용) — `scripts/figma-to-react/`
+- Figma 디자인을 옮긴 React 컴포넌트 — `src/figma-kit/`, `src/dash-kit/`
+- 랜딩 페이지 (Figma Community ‘Positivus’ 디자인) — `src/positivus/`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 기술
 
-## Expanding the ESLint configuration
+React · Vite · styled-components · GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+구현에는 Claude Code(AI 코딩 에이전트)를 활용했습니다.
+
+## 실행
+
+```bash
+npm install
+npm run dev
+```

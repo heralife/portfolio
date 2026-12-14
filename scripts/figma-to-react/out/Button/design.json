@@ -1,0 +1,1037 @@
+{
+  "name": "Primary Buttons",
+  "type": "COMPONENT_SET",
+  "size": [
+    3536,
+    187
+  ],
+  "strokes": [
+    "#9747ff"
+  ],
+  "strokeWeight": 1,
+  "radius": 5,
+  "children": [
+    {
+      "name": "State=Hover, Size=Full Width, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        520,
+        47
+      ],
+      "fills": [
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        }
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        14,
+        0,
+        14,
+        0
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            53,
+            19
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 16,
+            "weight": 590,
+            "lineHeight": 19
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Hover, Size=Small, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        91,
+        48
+      ],
+      "fills": [
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        }
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        16,
+        24,
+        16,
+        24
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            43,
+            16
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 13,
+            "weight": 590,
+            "lineHeight": 16
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Disabled, Size=Small, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        91,
+        48
+      ],
+      "fills": [
+        "#dddddd"
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        16,
+        24,
+        16,
+        24
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            43,
+            16
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 13,
+            "weight": 590,
+            "lineHeight": 16
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Pressed, Size=Full Width, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        488,
+        47
+      ],
+      "fills": [
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#eb4c60",
+              0
+            ],
+            [
+              "#eb4c60",
+              0.48441624641418457
+            ],
+            [
+              "#eb4c60",
+              1
+            ]
+          ]
+        }
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        14,
+        0,
+        14,
+        0
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            53,
+            19
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 16,
+            "weight": 590,
+            "lineHeight": 19
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Pressed, Size=Small, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        91,
+        48
+      ],
+      "fills": [
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#c72d65",
+              0
+            ],
+            [
+              "#d23760",
+              0.48441624641418457
+            ],
+            [
+              "#d23755",
+              1
+            ]
+          ]
+        },
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": 0.9942418224233922,
+              "y": 1.545180055018136e-7
+            },
+            {
+              "x": 0.004798393111239196,
+              "y": 0.9999958501253019
+            },
+            {
+              "x": -0.0057538731839010815,
+              "y": -121.5824093445573
+            }
+          ],
+          "stops": [
+            [
+              "#eb4c60",
+              0
+            ],
+            [
+              "#eb4c60",
+              0.48441624641418457
+            ],
+            [
+              "#eb4c60",
+              1
+            ]
+          ]
+        }
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        16,
+        24,
+        16,
+        24
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            43,
+            16
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 13,
+            "weight": 590,
+            "lineHeight": 16
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Default, Size=Full Width, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        520,
+        47
+      ],
+      "fills": [
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": -0.039548037309637296,
+              "y": 0.9999997935031644
+            },
+            {
+              "x": 1.0000000076935318,
+              "y": 0.999999684751856
+            },
+            {
+              "x": -0.03954792855832845,
+              "y": 15.135416045483904
+            }
+          ],
+          "stops": [
+            [
+              "#d33753",
+              0
+            ],
+            [
+              "#d13660",
+              0.5283483862876892
+            ],
+            [
+              "#c72d65",
+              1
+            ]
+          ]
+        }
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        14,
+        0,
+        14,
+        0
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            53,
+            19
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 16,
+            "weight": 590,
+            "lineHeight": 19
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Default, Size=Small, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        91,
+        48
+      ],
+      "fills": [
+        {
+          "type": "GRADIENT_RADIAL",
+          "handles": [
+            {
+              "x": -0.039548037309637296,
+              "y": 0.9999997935031644
+            },
+            {
+              "x": 1.0000000076935318,
+              "y": 0.999999684751856
+            },
+            {
+              "x": -0.03954792855832845,
+              "y": 15.135416045483904
+            }
+          ],
+          "stops": [
+            [
+              "#d33753",
+              0
+            ],
+            [
+              "#d13660",
+              0.5283483862876892
+            ],
+            [
+              "#c72d65",
+              1
+            ]
+          ]
+        }
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        16,
+        24,
+        16,
+        24
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            43,
+            16
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 13,
+            "weight": 590,
+            "lineHeight": 16
+          }
+        }
+      ]
+    },
+    {
+      "name": "State=Loading, Size=Full Width, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        520,
+        47
+      ],
+      "fills": [
+        "#dddddd"
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        14,
+        0,
+        14,
+        0
+      ],
+      "children": [
+        {
+          "name": "ellipses",
+          "type": "FRAME",
+          "size": [
+            36,
+            19
+          ],
+          "layout": "VERTICAL",
+          "padding": [
+            6,
+            0,
+            6,
+            0
+          ],
+          "gap": 10,
+          "children": [
+            {
+              "name": "ellipses",
+              "type": "FRAME",
+              "size": [
+                36,
+                8
+              ],
+              "children": [
+                {
+                  "name": "Ellipse 1",
+                  "type": "ELLIPSE",
+                  "size": [
+                    8,
+                    8
+                  ],
+                  "fills": [
+                    "#ebebeb"
+                  ]
+                },
+                {
+                  "name": "Ellipse 2",
+                  "type": "ELLIPSE",
+                  "size": [
+                    8,
+                    8
+                  ],
+                  "fills": [
+                    "#ffffff"
+                  ]
+                },
+                {
+                  "name": "Ellipse 3",
+                  "type": "ELLIPSE",
+                  "size": [
+                    8,
+                    8
+                  ],
+                  "fills": [
+                    "#ffffff"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Loading, Size=Small, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        84,
+        48
+      ],
+      "fills": [
+        "#dddddd"
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        16,
+        24,
+        16,
+        24
+      ],
+      "children": [
+        {
+          "name": "ellipses",
+          "type": "FRAME",
+          "size": [
+            36,
+            16
+          ],
+          "layout": "VERTICAL",
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gap": 10,
+          "children": [
+            {
+              "name": "ellipses",
+              "type": "FRAME",
+              "size": [
+                36,
+                8
+              ],
+              "children": [
+                {
+                  "name": "Ellipse 1",
+                  "type": "ELLIPSE",
+                  "size": [
+                    8,
+                    8
+                  ],
+                  "fills": [
+                    "#ebebeb"
+                  ]
+                },
+                {
+                  "name": "Ellipse 2",
+                  "type": "ELLIPSE",
+                  "size": [
+                    8,
+                    8
+                  ],
+                  "fills": [
+                    "#ffffff"
+                  ]
+                },
+                {
+                  "name": "Ellipse 3",
+                  "type": "ELLIPSE",
+                  "size": [
+                    8,
+                    8
+                  ],
+                  "fills": [
+                    "#ffffff"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Focus, Size=Full Width, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        528,
+        55
+      ],
+      "fills": [
+        "#222222"
+      ],
+      "radius": 12,
+      "layout": "VERTICAL",
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "gap": 10,
+      "children": [
+        {
+          "name": "Button",
+          "type": "FRAME",
+          "size": [
+            520,
+            47
+          ],
+          "fills": [
+            {
+              "type": "GRADIENT_RADIAL",
+              "handles": [
+                {
+                  "x": -0.039548037309637296,
+                  "y": 0.9999997935031644
+                },
+                {
+                  "x": 1.0000000076935318,
+                  "y": 0.999999684751856
+                },
+                {
+                  "x": -0.03954792855832845,
+                  "y": 15.135416045483904
+                }
+              ],
+              "stops": [
+                [
+                  "#d33753",
+                  0
+                ],
+                [
+                  "#d13660",
+                  0.5283483862876892
+                ],
+                [
+                  "#c72d65",
+                  1
+                ]
+              ]
+            }
+          ],
+          "strokes": [
+            "#d3d3d3"
+          ],
+          "strokeWeight": 2,
+          "radius": 8,
+          "layout": "HORIZONTAL",
+          "padding": [
+            14,
+            0,
+            14,
+            0
+          ],
+          "children": [
+            {
+              "name": "Button",
+              "type": "TEXT",
+              "size": [
+                53,
+                19
+              ],
+              "fills": [
+                "#ffffff"
+              ],
+              "text": "Button",
+              "font": {
+                "size": 16,
+                "weight": 590,
+                "lineHeight": 19
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Focus, Size=Small, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        99,
+        56
+      ],
+      "fills": [
+        "#222222"
+      ],
+      "radius": 12,
+      "layout": "VERTICAL",
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "children": [
+        {
+          "name": "Button",
+          "type": "FRAME",
+          "size": [
+            91,
+            48
+          ],
+          "fills": [
+            {
+              "type": "GRADIENT_RADIAL",
+              "handles": [
+                {
+                  "x": -0.039548037309637296,
+                  "y": 0.9999997935031644
+                },
+                {
+                  "x": 1.0000000076935318,
+                  "y": 0.999999684751856
+                },
+                {
+                  "x": -0.03954792855832845,
+                  "y": 15.135416045483904
+                }
+              ],
+              "stops": [
+                [
+                  "#d33753",
+                  0
+                ],
+                [
+                  "#d13660",
+                  0.5283483862876892
+                ],
+                [
+                  "#c72d65",
+                  1
+                ]
+              ]
+            }
+          ],
+          "strokes": [
+            "#d3d3d3"
+          ],
+          "strokeWeight": 2,
+          "radius": 8,
+          "layout": "HORIZONTAL",
+          "padding": [
+            16,
+            24,
+            16,
+            24
+          ],
+          "children": [
+            {
+              "name": "Button",
+              "type": "TEXT",
+              "size": [
+                43,
+                16
+              ],
+              "fills": [
+                "#ffffff"
+              ],
+              "text": "Button",
+              "font": {
+                "size": 13,
+                "weight": 590,
+                "lineHeight": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Disabled, Size=Full Width, Icon=Off",
+      "type": "COMPONENT",
+      "size": [
+        520,
+        47
+      ],
+      "fills": [
+        "#dddddd"
+      ],
+      "radius": 8,
+      "layout": "HORIZONTAL",
+      "padding": [
+        14,
+        0,
+        14,
+        0
+      ],
+      "gap": 10,
+      "children": [
+        {
+          "name": "Button",
+          "type": "TEXT",
+          "size": [
+            53,
+            19
+          ],
+          "fills": [
+            "#ffffff"
+          ],
+          "text": "Button",
+          "font": {
+            "size": 16,
+            "weight": 590,
+            "lineHeight": 19
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE ERP 업무시스템 UI 시안 — HTML → Figma 자동 생성</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:#f3f5f9;color:#1b2433;line-height:1.7}
+  main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
+  h1{font-size:26px;margin:0 0 8px}
+  p.lead{color:#667085;margin:0 0 32px}
+  h2{font-size:15px;margin:32px 0 12px;color:#173558}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  a.card{display:block;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #e3e8f0;color:inherit;text-decoration:none}
+  a.card:hover{border-color:#2563eb}
+  a.card b{display:block;font-size:15px}
+  a.card span{font-size:13px;color:#667085}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .shots img{width:100%;border-radius:8px;border:1px solid #e3e8f0;background:#fff}
+  code{background:#e8f0ff;padding:1px 6px;border-radius:4px;font-size:13px}
+  ol{padding-left:20px;color:#344054}
+  footer{margin-top:40px;font-size:12px;color:#98a2b3}
+</style>
+</head>
+<body>
+<main>
+  <h1>ONE ERP 업무시스템 UI 시안</h1>
+  <p class="lead">HTML/CSS로 설계한 PC·모바일 시안을, Claude Code에 지시해 만든 Figma 플러그인으로 Figma 파일(디자인 시스템 + 화면 7종)로 자동 생성한 작업입니다.</p>
+
+  <h2>시안 보기</h2>
+  <div class="grid">
+    <a class="card" href="pc.html"><b>PC 시안 →</b><span>대시보드 · 구매요청 조회 · 구매요청 등록 (HTML/CSS)</span></a>
+    <a class="card" href="mobile.html"><b>모바일 시안 →</b><span>홈 · 결재함 · 조회 · 등록 (HTML/CSS)</span></a>
+  </div>
+
+  <h2>Figma 플러그인 코드 (공개)</h2>
+  <div class="grid">
+    <a class="card" href="figma-plugin/code.js"><b>code.js</b><span>플러그인 본문 (약 1,150줄)</span></a>
+    <a class="card" href="figma-plugin/manifest.json"><b>manifest.json</b><span>플러그인 설정</span></a>
+    <a class="card" href="figma-plugin/README.md"><b>README.md</b><span>만들어지는 것 · 실행 방법</span></a>
+  </div>
+  <p>플러그인을 실행하면 새 Figma 파일에 다음이 자동으로 만들어집니다.</p>
+  <ol>
+    <li>색상·간격·모서리 <b>변수</b>와 글자 스타일 12종 (01 Design System)</li>
+    <li>Button · Badge · Input Field · Nav Item · Tab · KPI Card <b>컴포넌트</b> (02 Components)</li>
+    <li>PC 화면 3종, 모바일 화면 4종 — 오토 레이아웃 + 컴포넌트 인스턴스 (03 Screens · 04 Mobile)</li>
+  </ol>
+
+  <h2>Figma에서 내보낸 화면</h2>
+  <div class="shots">
+    <a href="export/1-pc-dashboard.png"><img src="export/1-pc-dashboard.png" alt="PC 대시보드" loading="lazy"></a>
+    <a href="export/2-pc-list.png"><img src="export/2-pc-list.png" alt="PC 구매요청 조회" loading="lazy"></a>
+    <a href="export/3-pc-form.png"><img src="export/3-pc-form.png" alt="PC 구매요청 등록" loading="lazy"></a>
+    <a href="export/4-m-home.png"><img src="export/4-m-home.png" alt="모바일 홈" loading="lazy"></a>
+    <a href="export/5-m-approval.png"><img src="export/5-m-approval.png" alt="모바일 결재함" loading="lazy"></a>
+    <a href="export/6-m-list.png"><img src="export/6-m-list.png" alt="모바일 구매요청 조회" loading="lazy"></a>
+    <a href="export/7-m-form.png"><img src="export/7-m-form.png" alt="모바일 구매요청 등록" loading="lazy"></a>
+  </div>
+
+  <footer>샘플 데이터로 구성한 시안입니다. 실제 업무 데이터는 포함하지 않습니다. · <a href="../#/project/21">← 포트폴리오로</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+아래 Figma 컴포넌트를 React 컴포넌트로 만들어 주세요.
+
+규칙
+- 함수 이름은 Button, default export. CSS 파일은 './Button.css'를 import.
+- 클래스 접두어는 gen-.
+- 색상은 아래 토큰에 같은 값이 있으면 CSS 변수를 쓰고, 없으면 Figma 값을 그대로 씁니다.
+- Figma의 State variant는 CSS(:hover, :active, :focus-visible, :disabled)와 props(loading)로 구현합니다.
+- 로딩 중에는 마우스와 키보드 모두 눌리지 않아야 합니다.
+- Figma 데이터에 없는 디자인 값은 지어내지 않습니다.
+- 답은 jsx 코드 블록 하나와 css 코드 블록 하나만 출력합니다.
+
+토큰 (.fk 클래스 안에서 유효)
+/* Airbnb UI Kit (Community) — Figma API로 읽은 값을 그대로 옮긴 디자인 토큰
+   file: Qc9AxWOuYHN5JYCWr3CRFp · Colors / Typography / Elevation 페이지 */
+.fk {
+  /* Shades */
+  --fk-white: #ffffff;
+  --fk-ink: #222222;
+  --fk-ink-5: #2222220d;
+  --fk-ink-30: #2222224d;
+  /* Primary */
+  --fk-primary-1: #f6475f;
+  --fk-primary-2: #ff385c;
+  /* Accent */
+  --fk-accent-1: #f6d7df;
+  --fk-accent-2: #d03660;
+  /* Error */
+  --fk-error-1: #fef8f6;
+  --fk-error-2: #c13515;
+  /* Etc */
+  --fk-discount: #008a05;
+  --fk-link: #004cc4;
+  /* Neutrals */
+  --fk-n1: #f7f7f7;
+  --fk-n2: #ebebeb;
+  --fk-n3: #dddddd;
+  --fk-n4: #d3d3d3;
+  --fk-n5: #c2c2c2;
+  --fk-n6: #b0b0b0;
+  --fk-n7: #717171;
+  --fk-n8: #5e5e5e;
+  /* Elevation */
+  --fk-shadow-1: 0 4px 18px #0000002b;
+  --fk-shadow-2: 0 1px 5px #00000030;
+  --fk-shadow-3: 0 6px 16px #0000001f;
+  /* Typography — 원본 폰트는 SF Pro(굵기 590). 웹에서는 시스템 폰트로 대체하고 굵기는 600을 쓴다. */
+  --fk-font: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --fk-w-regular: 400;
+  --fk-w-semibold: 600;
+  /* Radius */
+  --fk-radius: 8px;
+  --fk-radius-pill: 500px;
+}
+
+
+Figma 데이터
+{"name":"Primary Buttons","type":"COMPONENT_SET","size":[3536,187],"strokes":["#9747ff"],"strokeWeight":1,"radius":5,"children":[{"name":"State=Hover, Size=Full Width, Icon=Off","type":"COMPONENT","size":[520,47],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]},{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]}],"radius":8,"layout":"HORIZONTAL","padding":[14,0,14,0],"children":[{"name":"Button","type":"TEXT","size":[53,19],"fills":["#ffffff"],"text":"Button","font":{"size":16,"weight":590,"lineHeight":19}}]},{"name":"State=Hover, Size=Small, Icon=Off","type":"COMPONENT","size":[91,48],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]},{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]}],"radius":8,"layout":"HORIZONTAL","padding":[16,24,16,24],"children":[{"name":"Button","type":"TEXT","size":[43,16],"fills":["#ffffff"],"text":"Button","font":{"size":13,"weight":590,"lineHeight":16}}]},{"name":"State=Disabled, Size=Small, Icon=Off","type":"COMPONENT","size":[91,48],"fills":["#dddddd"],"radius":8,"layout":"HORIZONTAL","padding":[16,24,16,24],"children":[{"name":"Button","type":"TEXT","size":[43,16],"fills":["#ffffff"],"text":"Button","font":{"size":13,"weight":590,"lineHeight":16}}]},{"name":"State=Pressed, Size=Full Width, Icon=Off","type":"COMPONENT","size":[488,47],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]},{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]},{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#eb4c60",0],["#eb4c60",0.48441624641418457],["#eb4c60",1]]}],"radius":8,"layout":"HORIZONTAL","padding":[14,0,14,0],"children":[{"name":"Button","type":"TEXT","size":[53,19],"fills":["#ffffff"],"text":"Button","font":{"size":16,"weight":590,"lineHeight":19}}]},{"name":"State=Pressed, Size=Small, Icon=Off","type":"COMPONENT","size":[91,48],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]},{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#c72d65",0],["#d23760",0.48441624641418457],["#d23755",1]]},{"type":"GRADIENT_RADIAL","handles":[{"x":0.9942418224233922,"y":1.545180055018136e-7},{"x":0.004798393111239196,"y":0.9999958501253019},{"x":-0.0057538731839010815,"y":-121.5824093445573}],"stops":[["#eb4c60",0],["#eb4c60",0.48441624641418457],["#eb4c60",1]]}],"radius":8,"layout":"HORIZONTAL","padding":[16,24,16,24],"children":[{"name":"Button","type":"TEXT","size":[43,16],"fills":["#ffffff"],"text":"Button","font":{"size":13,"weight":590,"lineHeight":16}}]},{"name":"State=Default, Size=Full Width, Icon=Off","type":"COMPONENT","size":[520,47],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":-0.039548037309637296,"y":0.9999997935031644},{"x":1.0000000076935318,"y":0.999999684751856},{"x":-0.03954792855832845,"y":15.135416045483904}],"stops":[["#d33753",0],["#d13660",0.5283483862876892],["#c72d65",1]]}],"radius":8,"layout":"HORIZONTAL","padding":[14,0,14,0],"children":[{"name":"Button","type":"TEXT","size":[53,19],"fills":["#ffffff"],"text":"Button","font":{"size":16,"weight":590,"lineHeight":19}}]},{"name":"State=Default, Size=Small, Icon=Off","type":"COMPONENT","size":[91,48],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":-0.039548037309637296,"y":0.9999997935031644},{"x":1.0000000076935318,"y":0.999999684751856},{"x":-0.03954792855832845,"y":15.135416045483904}],"stops":[["#d33753",0],["#d13660",0.5283483862876892],["#c72d65",1]]}],"radius":8,"layout":"HORIZONTAL","padding":[16,24,16,24],"children":[{"name":"Button","type":"TEXT","size":[43,16],"fills":["#ffffff"],"text":"Button","font":{"size":13,"weight":590,"lineHeight":16}}]},{"name":"State=Loading, Size=Full Width, Icon=Off","type":"COMPONENT","size":[520,47],"fills":["#dddddd"],"radius":8,"layout":"HORIZONTAL","padding":[14,0,14,0],"children":[{"name":"ellipses","type":"FRAME","size":[36,19],"layout":"VERTICAL","padding":[6,0,6,0],"gap":10,"children":[{"name":"ellipses","type":"FRAME","size":[36,8],"children":[{"name":"Ellipse 1","type":"ELLIPSE","size":[8,8],"fills":["#ebebeb"]},{"name":"Ellipse 2","type":"ELLIPSE","size":[8,8],"fills":["#ffffff"]},{"name":"Ellipse 3","type":"ELLIPSE","size":[8,8],"fills":["#ffffff"]}]}]}]},{"name":"State=Loading, Size=Small, Icon=Off","type":"COMPONENT","size":[84,48],"fills":["#dddddd"],"radius":8,"layout":"HORIZONTAL","padding":[16,24,16,24],"children":[{"name":"ellipses","type":"FRAME","size":[36,16],"layout":"VERTICAL","padding":[0,0,0,0],"gap":10,"children":[{"name":"ellipses","type":"FRAME","size":[36,8],"children":[{"name":"Ellipse 1","type":"ELLIPSE","size":[8,8],"fills":["#ebebeb"]},{"name":"Ellipse 2","type":"ELLIPSE","size":[8,8],"fills":["#ffffff"]},{"name":"Ellipse 3","type":"ELLIPSE","size":[8,8],"fills":["#ffffff"]}]}]}]},{"name":"State=Focus, Size=Full Width, Icon=Off","type":"COMPONENT","size":[528,55],"fills":["#222222"],"radius":12,"layout":"VERTICAL","padding":[4,4,4,4],"gap":10,"children":[{"name":"Button","type":"FRAME","size":[520,47],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":-0.039548037309637296,"y":0.9999997935031644},{"x":1.0000000076935318,"y":0.999999684751856},{"x":-0.03954792855832845,"y":15.135416045483904}],"stops":[["#d33753",0],["#d13660",0.5283483862876892],["#c72d65",1]]}],"strokes":["#d3d3d3"],"strokeWeight":2,"radius":8,"layout":"HORIZONTAL","padding":[14,0,14,0],"children":[{"name":"Button","type":"TEXT","size":[53,19],"fills":["#ffffff"],"text":"Button","font":{"size":16,"weight":590,"lineHeight":19}}]}]},{"name":"State=Focus, Size=Small, Icon=Off","type":"COMPONENT","size":[99,56],"fills":["#222222"],"radius":12,"layout":"VERTICAL","padding":[4,4,4,4],"children":[{"name":"Button","type":"FRAME","size":[91,48],"fills":[{"type":"GRADIENT_RADIAL","handles":[{"x":-0.039548037309637296,"y":0.9999997935031644},{"x":1.0000000076935318,"y":0.999999684751856},{"x":-0.03954792855832845,"y":15.135416045483904}],"stops":[["#d33753",0],["#d13660",0.5283483862876892],["#c72d65",1]]}],"strokes":["#d3d3d3"],"strokeWeight":2,"radius":8,"layout":"HORIZONTAL","padding":[16,24,16,24],"children":[{"name":"Button","type":"TEXT","size":[43,16],"fills":["#ffffff"],"text":"Button","font":{"size":13,"weight":590,"lineHeight":16}}]}]},{"name":"State=Disabled, Size=Full Width, Icon=Off","type":"COMPONENT","size":[520,47],"fills":["#dddddd"],"radius":8,"layout":"HORIZONTAL","padding":[14,0,14,0],"gap":10,"children":[{"name":"Button","type":"TEXT","size":[53,19],"fills":["#ffffff"],"text":"Button","font":{"size":16,"weight":590,"lineHeight":19}}]}]}

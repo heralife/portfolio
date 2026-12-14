@@ -54,7 +54,7 @@ export default function About() {
         <Left>
           <SectionLabel>// ABOUT</SectionLabel>
           <SectionTitle>명현화<Dot>.</Dot></SectionTitle>
-          <Role>Vue · React Publisher &amp; UI/UX Designer</Role>
+          <Role>React · Vue Publisher &amp; UI/UX Designer</Role>
           <Bio>
             한양사이버대학교 디자인대학원 석사 출신으로,<br />
             <strong>총 15년 이상</strong>의 실무 경험을 가진 UI/UX 디자이너·퍼블리셔입니다.<br /><br />
@@ -103,6 +103,19 @@ export default function About() {
               <button type="button" onClick={() => setCertOpen(true)}>인증서 보기 ›</button>
             </CertBody>
           </Cert>
+          <AiBox>
+            <b>AI-ASSISTED DEV</b>
+            <h4>AI 에이전트 활용 개발</h4>
+            <p>Claude Code(AI 코딩 에이전트)와 함께 이 포트폴리오 사이트(React)와 Vue 3 컴포넌트 20여 종, 업무 시스템 대시보드를 구현했습니다.</p>
+            <ul>
+              <li><em>LLM 도구</em> Figma 컴포넌트 주소를 넣으면 LLM이 React 코드와 미리보기를 만드는 변환 도구를 제작하고, 결과를 검수해 랜딩 페이지에 적용</li>
+              <li><em>맡긴 일</em> 컴포넌트 구현 · 빌드 · 브라우저 캡처 검증 · 반응형 수정 · 배포</li>
+              <li><em>직접 판단</em> 시안·원본과 결과 비교, 불확실한 부분은 추측 없이 표기, 결과 화면 직접 확인</li>
+              <li><em>자동화</em> HTML 시안을 Claude Code에 지시해 Figma 플러그인으로 제작 — 디자인 시스템(변수·텍스트 스타일·컴포넌트)과 PC·모바일 화면 7종을 코드로 자동 생성</li>
+              <li><em>Figma</em> 퍼시스 EA, 신한은행 헤이영캠퍼스 등에서 Figma 시안을 보며 퍼블리싱</li>
+              <li><em>도구</em> Claude Code · React · Vue 3 · Vite · Figma</li>
+            </ul>
+          </AiBox>
         </Right>
       </Inner>
       {certOpen && (
@@ -183,6 +196,17 @@ const CertBody = styled.div`
   small{display:block;font-size:.75rem;color:var(--text-muted);margin-top:.3rem;}
   button{margin-top:.55rem;font:500 .78rem var(--font-mono);color:var(--accent);padding:0;}
   button:hover{text-decoration:underline;}
+`
+const AiBox = styled.div`
+  margin-top:1.2rem;padding:1.1rem 1.2rem;border-radius:12px;
+  border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background:color-mix(in srgb, var(--accent) 8%, transparent);
+  b{font:500 .7rem var(--font-mono);letter-spacing:2px;color:var(--accent);}
+  h4{font-size:.95rem;font-weight:700;color:var(--text);margin-top:.3rem;}
+  p{font-size:.82rem;color:var(--text);margin-top:.25rem;line-height:1.6;}
+  ul{margin-top:.6rem;padding:0;list-style:none;display:flex;flex-direction:column;gap:.35rem;}
+  li{font-size:.78rem;color:var(--text-muted);line-height:1.55;}
+  em{font-style:normal;font:500 .72rem var(--font-mono);color:var(--accent);margin-right:.45rem;}
 `
 const Lightbox = styled.div`
   position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.78);

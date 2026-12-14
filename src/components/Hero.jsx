@@ -24,14 +24,14 @@ export default function Hero() {
       <Inner>
         <Intro>
           <Eyebrow>
-            <Pulse /> 명현화 · Vue / React Publisher &amp; UI/UX Designer
+            <Pulse /> 명현화 · React / Vue Publisher &amp; UI/UX Designer
           </Eyebrow>
           <H1>
             Design it.<br />
             <Grad>Then code it.</Grad>
           </H1>
           <Desc>
-            Figma 시안에서 Vue 컴포넌트까지, 한 사람이 끝까지 만듭니다.<br />
+            Figma 시안에서 React · Vue 컴포넌트까지,<br />AI 에이전트를 활용해 끝까지 만듭니다.<br />
             15년간 웹·브랜드·HMI·대시보드를 디자인하고 구현해 왔습니다.
           </Desc>
           <Buttons>

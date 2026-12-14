@@ -10,7 +10,7 @@ export default function Footer() {
         <Copy>© 2026 명현화 · All Rights Reserved</Copy>
         <Icons>
           <IconLink href="mailto:heralife@nate.com" aria-label="Email"><HiMail size={20} /></IconLink>
-          <IconLink href="https://github.com/heralife" target="_blank" rel="noopener" aria-label="GitHub"><SiGithub size={18} /></IconLink>
+          <IconLink href="https://github.com/heralife?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><SiGithub size={18} /></IconLink>
         </Icons>
       </Inner>
     </Foot>

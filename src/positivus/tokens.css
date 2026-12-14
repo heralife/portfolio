@@ -1,0 +1,12 @@
+/* Positivus Landing Page (Figma Community) — Figma API로 읽은 값 */
+.pv {
+  --pv-green: #b9ff66;
+  --pv-dark: #191a23;
+  --pv-grey: #f3f3f3;
+  --pv-black: #000000;
+  --pv-white: #ffffff;
+  --pv-line-dark: #292a32;
+  --pv-font: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --pv-radius: 14px;
+  --pv-radius-card: 45px;
+}

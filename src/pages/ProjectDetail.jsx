@@ -49,14 +49,27 @@ export default function ProjectDetail() {
             </ToolsRow>
           </Meta>
           {project.desc && <Desc>{project.desc}</Desc>}
-          {project.link && (
-            <LinkBtn href={project.link} target="_blank" rel="noreferrer">
-              프로젝트 보기 ↗
-            </LinkBtn>
-          )}
+          {project.link && (project.link.startsWith('/')
+            ? (
+              <LinkBtn as="button" type="button" onClick={() => navigate(project.link)}>
+                프로젝트 보기 →
+              </LinkBtn>
+            )
+            : (
+              <LinkBtn href={project.link} target="_blank" rel="noreferrer">
+                프로젝트 보기 ↗
+              </LinkBtn>
+            ))}
         </Hero>
 
         <ImgSection>
+          {project.video && (
+            <ProjectVideo
+              src={import.meta.env.BASE_URL + project.video.replace(/^\//, '')}
+              controls muted playsInline preload="metadata"
+              aria-label={`${project.title} 시연 영상`}
+            />
+          )}
           {project.images
             ? project.images.map((img, i) => (
                 <ProjectImg
@@ -151,7 +164,7 @@ const Desc = styled.p`
 const LinkBtn = styled.a`
   display: inline-block;
   padding: 0.6rem 1.4rem; border-radius: 8px;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: #fff; cursor: pointer;
   font-size: 0.88rem; font-weight: 700;
   transition: opacity 0.2s;
   &:hover { opacity: 0.85; }
@@ -159,6 +172,12 @@ const LinkBtn = styled.a`
 const ImgSection = styled.div`
   display: flex; flex-direction: column; gap: 1.5rem;
   margin-bottom: 4rem;
+`
+const ProjectVideo = styled.video`
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
 `
 const ProjectImg = styled.img`
   width: 100%;
