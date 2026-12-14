@@ -57,7 +57,7 @@ export default function DashKit() {
   return (
     <>
       <Header />
-      <main style={{ maxWidth: 1180, margin: '0 auto', padding: '6rem 2rem 4rem', minHeight: '80vh' }}>
+      <main style={{ maxWidth: 1180, margin: '0 auto', padding: '6rem clamp(1rem,4vw,2rem) 4rem', minHeight: '80vh' }}>
         <button
           onClick={() => navigate('/#works')}
           style={{ display: 'inline-flex', gap: '.4rem', alignItems: 'center', fontSize: '.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '2rem' }}
@@ -76,26 +76,26 @@ export default function DashKit() {
           원본 디자인: &lsquo;Dashboard UI Kit + Design System (Community)&rsquo; — Figma Community 무료 파일. 원본의 사진은 사용하지 않고, 인물은 이니셜 아바타로, 집은 직접 그린 그림으로 대체했습니다. 원본 폰트(General Sans)는 시스템 폰트로 대체했습니다.
         </p>
 
-        <div className="dk" style={{ background: '#fff', borderRadius: 16, boxShadow: 'var(--shadow-lg)', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+        <div className="dk" style={{ background: '#fff', borderRadius: 16, boxShadow: 'var(--shadow-lg)', padding: 'clamp(1rem,4vw,2rem)', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
           <Block title="완성 화면 — Dashboard" note="Sidebar(Light) · Topbar · Metric Card × 3 · Search · Listing Card">
             <Frame>
               <Sidebar items={NAV} bottom={NAV_BOTTOM} active={navA} onSelect={setNavA} brand="Investly" />
-              <div style={{ flex: 1, minWidth: 0, background: '#fff' }}>
+              <div className="dk-frame__main">
                 <Topbar title="Your dashboard">
                   <Button variant="outline" iconOnly icon="bell" aria-label="알림" />
                   <Button variant="outline" iconOnly icon="search" aria-label="검색" />
                 </Topbar>
-                <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 20 }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 16 }}>
+                <div className="dk-frame__content">
+                  <div className="dk-grid">
                     <MetricCard label="Todays sales" value="2,456" type="positive" percent={80} />
                     <MetricCard label="New Products" value="221" type="neutral" percent={70} />
                     <MetricCard label="Inventory" value="1,425" type="negative" percent={45} />
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div className="dk-fav">
                     <h3 style={{ margin: 0, fontSize: 24, lineHeight: '36px', fontWeight: 600 }}>Your favorites</h3>
                     <SearchInput placeholder="Try ‘Miami beachhouse’" aria-label="검색" />
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 16 }}>
+                  <div className="dk-grid">
                     <ListingCard image={bostonImg} title="Boston family home" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
                     <ListingCard image={miamiImg} title="Miami beach house" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
                     <ListingCard image={newyorkImg} title="New York Townhouse" desc="A beautiful townhouse in the heart of Miami’s down town district. With 3 bedrooms and a heated pool." meta={['Boston', '5 bedroom', 'Villa']} />
@@ -108,13 +108,13 @@ export default function DashKit() {
           <Block title="완성 화면 — Team" note="Sidebar(Dark) · Topbar · Avatar · User Card">
             <Frame>
               <Sidebar dark items={NAV} bottom={NAV_BOTTOM} active={navB} onSelect={setNavB} />
-              <div style={{ flex: 1, minWidth: 0, background: '#fff' }}>
+              <div className="dk-frame__main">
                 <Topbar title="Team">
                   <Button variant="primary" iconRight="plus">New user</Button>
                   <Button variant="outline" iconOnly icon="bell" aria-label="알림" />
                   <Avatar initials="KJ" color="blue" size="lg" />
                 </Topbar>
-                <div style={{ padding: 24, display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 16 }}>
+                <div className="dk-frame__content dk-grid dk-grid--4">
                   {team.map(([n, i, c]) => (
                     <UserCard key={n} name={n} role="Product manager" initials={i} color={c} stats={[['Projects', 24], ['Tasks', 132], ['Insights', 31]]} />
                   ))}
@@ -164,7 +164,7 @@ export default function DashKit() {
             {Object.entries(palette).map(([name, list]) => (
               <div key={name}>
                 <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>{name}</div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10,minmax(0,1fr))', gap: 6 }}>
+                <div className="dk-swatches">
                   {list.map((c, i) => (
                     <div key={c} style={{ fontSize: 10 }}>
                       <div style={{ height: 36, borderRadius: 6, background: c, border: '1px solid #eaecee' }} />
@@ -186,8 +186,8 @@ export default function DashKit() {
 
 function Frame({ children }) {
   return (
-    <div style={{ overflowX: 'auto', border: '1px solid #eaecee', borderRadius: 12 }}>
-      <div style={{ display: 'flex', minWidth: 1040, background: '#fff' }}>{children}</div>
+    <div className="dk-frame">
+      <div className="dk-frame__body">{children}</div>
     </div>
   )
 }
