@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE ERP — 모바일 UI 시안</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2540; --navy-2:#173558; --blue:#2563eb; --blue-50:#eff4ff; --blue-100:#dbe7ff;
+  --bg:#f3f5f9; --surface:#fff; --subtle:#f6f8fb; --line:#e3e8f0; --line-2:#cfd7e3;
+  --text:#1b2433; --muted:#667085; --faint:#98a2b3;
+  --ok:#0e9f6e; --ok-bg:#e6f6ef; --warn:#d97706; --warn-bg:#fff4e0; --bad:#dc2626; --bad-bg:#fdeaea; --info-bg:#e8f0ff; --gray-bg:#eef1f5;
+  font-family:'Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e4e9f1;color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:32px 24px 56px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit;font-size:14px;color:inherit}
+.num{font-family:'Inter','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+.head{max-width:1700px;margin:0 auto 24px}
+.head h1{font-size:20px}.head p{color:var(--muted);font-size:13px;margin-top:4px}
+.row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;max-width:1700px;margin:0 auto}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.col>span{font-weight:700;font-size:13px;color:var(--navy-2)}
+
+/* ── Phone frame (화면 390 x 844) ── */
+.phone{width:406px;height:860px;background:var(--bg);border-radius:40px;border:8px solid var(--navy);box-shadow:0 24px 60px #0f254033;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:600 14px 'Inter';background:var(--surface)}
+.sb.dark{background:var(--navy);color:#fff}
+.ab{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.ab.dark{background:var(--navy);color:#fff;border:none}
+.ab h2{font-size:17px;font-weight:700;flex:1}
+.ab .ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;position:relative}
+.ab .ib b{position:absolute;top:3px;right:2px;min-width:16px;height:16px;border-radius:8px;background:#ef4444;color:#fff;font:700 10px/16px 'Inter';text-align:center;padding:0 4px}
+.logo{display:flex;align-items:center;gap:8px;font:700 17px 'Inter';flex:1}
+.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#4f8bff,#22d3ee);display:grid;place-items:center;font-style:normal;font-size:12px}
+.scroll{flex:1;overflow:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.scroll::-webkit-scrollbar{display:none}
+.tabbar{height:68px;flex:none;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:6px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;color:var(--faint);font-weight:500;position:relative}
+.tabbar button span{font-size:19px;line-height:1}
+.tabbar button.on{color:var(--blue);font-weight:700}
+.tabbar button i{position:absolute;top:8px;right:26px;min-width:16px;height:16px;border-radius:8px;background:#ef4444;color:#fff;font:700 10px/16px 'Inter';font-style:normal;text-align:center;padding:0 4px}
+
+/* ── parts ── */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.badge{display:inline-block;height:22px;line-height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-bad{background:var(--bad-bg);color:var(--bad)}.b-info{background:var(--info-bg);color:var(--blue)}.b-gray{background:var(--gray-bg);color:var(--muted)}
+.btn{height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 16px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.block{width:100%}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;padding:4px 2px 0}
+.sec-h h3{font-size:15px}.sec-h a{color:var(--blue);font-size:12.5px;font-weight:500}
+.chips{display:flex;gap:8px;overflow:auto;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.search{height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--faint)}
+
+/* Home */
+.hello h2{font-size:20px;letter-spacing:-.3px}.hello p{color:var(--muted);font-size:13px}
+.apv{background:linear-gradient(135deg,#2563eb,#1d4fd0);color:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.apv .t{font-size:13px;opacity:.85}.apv .v{font:700 34px 'Inter';letter-spacing:-1px;line-height:1}
+.apv .v small{font:500 15px 'Noto Sans KR';margin-left:4px;opacity:.9}
+.apv .s{display:flex;gap:8px}
+.apv .s span{background:#ffffff26;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500}
+.apv .go{height:42px;border-radius:11px;background:#fff;color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{padding:14px}.kpi .l{color:var(--muted);font-size:12px}.kpi .v{font:700 21px 'Inter';margin:2px 0}.kpi .v small{font:500 12px 'Noto Sans KR';color:var(--muted);margin-left:2px}
+.kpi .d{font-size:11.5px;color:var(--muted)}.up{color:var(--ok);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.quick i{width:52px;height:52px;border-radius:16px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:22px}
+.li{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.li:last-child{border:none}
+.li .t{flex:1;min-width:0}.li .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{color:var(--faint);font-size:12px}
+.li .amt{font:600 13px 'Inter'}
+
+/* Approval */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:#e3e8f0;border-radius:12px;padding:3px;flex:none}
+.seg button{height:34px;border-radius:9px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 3px #0001}
+.doc{padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.doc .top{display:flex;justify-content:space-between;align-items:center}
+.doc .top small{color:var(--faint);font-size:12px}
+.doc h4{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.doc .meta{display:flex;justify-content:space-between;align-items:flex-end;color:var(--muted);font-size:12.5px}
+.doc .meta b{font:700 17px 'Inter';color:var(--text)}
+.doc .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.doc .act button{height:38px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid var(--line-2);background:#fff}
+.doc .act .ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.due{color:var(--bad);font-weight:700}
+
+/* List */
+.sum{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;flex:none}
+.sum b{color:var(--blue)}
+.pr{padding:14px;display:flex;flex-direction:column;gap:8px}
+.pr .top{display:flex;justify-content:space-between;align-items:center}
+.pr .no{font:600 12px 'Inter';color:var(--blue)}
+.pr h4{font-size:15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:12.5px}
+.kv dt{color:var(--faint)}.kv dd{text-align:right;color:var(--text)}.kv dd.m{font:700 14px 'Inter'}
+.fab{position:absolute;right:18px;bottom:86px;height:50px;padding:0 20px;border-radius:25px;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 8px 20px #2563eb55}
+
+/* Form */
+.prog{flex:none;padding:12px 16px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.prog .bar{height:5px;border-radius:3px;background:var(--gray-bg);overflow:hidden;margin-top:8px}
+.prog .bar i{display:block;height:100%;width:50%;background:var(--blue);border-radius:3px}
+.prog .tt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.prog .tt b{color:var(--text)}
+.f label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:500}
+.f label em{color:var(--bad);font-style:normal}
+.f .in{height:46px;border-radius:12px;border:1px solid var(--line-2);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.f .in.ro{background:var(--bg);color:var(--muted)}
+.f .in.sel::after{content:'▾';color:var(--faint)}
+.item{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.item .t{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.item small{color:var(--faint);font-size:12px}
+.item .q{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding-top:4px}
+.item .q b{font:700 14px 'Inter';color:var(--text)}
+.add{height:46px;border-radius:12px;border:1.5px dashed var(--line-2);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center;background:#fafcff;flex:none}
+.bottombar{flex:none;background:#fff;border-top:1px solid var(--line);padding:12px 16px 18px}
+.bottombar .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.bottombar .tot span{color:var(--muted);font-size:13px}.bottombar .tot b{font:700 20px 'Inter';color:var(--blue)}
+.bottombar .bs{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.foot{max-width:1700px;margin:28px auto 0;color:var(--faint);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="head"><h1>ONE ERP — 모바일 UI 시안</h1><p>화면 크기 390 × 844 · 가상 브랜드와 임의 데이터 · 칩과 탭은 눌러 볼 수 있습니다.</p></div>
+
+<div class="row">
+
+  <!-- 1. 홈 -->
+  <div class="col"><span>① 홈 (대시보드)</span>
+  <div class="phone">
+    <div class="sb dark"><span>9:41</span><span>▂▄▆ 5G ▮</span></div>
+    <div class="ab dark"><div class="logo"><i>◆</i>ONE ERP</div><button class="ib">⌕</button><button class="ib">🔔<b>3</b></button></div>
+    <div class="scroll">
+      <div class="hello"><h2>안녕하세요, 김서연 과장님</h2><p>2026년 11월 26일 목요일 · 구매팀</p></div>
+      <div class="apv"><div class="t">내 결재 대기</div><div class="v num">12<small>건</small></div>
+        <div class="s"><span>긴급 2</span><span>오늘 마감 3</span><span>지연 1</span></div><div class="go">결재함 열기</div></div>
+      <div class="kpis">
+        <div class="card kpi"><div class="l">이번 달 구매</div><div class="v num">4.82<small>억원</small></div><div class="d">전월 대비 <span class="up">▲ 8.4%</span></div></div>
+        <div class="card kpi"><div class="l">진행 중 발주</div><div class="v num">37<small>건</small></div><div class="d">납기 임박 <b>5건</b></div></div>
+        <div class="card kpi"><div class="l">예산 집행률</div><div class="v num">68.4<small>%</small></div><div class="d">42.4억 / 62.0억</div></div>
+        <div class="card kpi"><div class="l">납기 임박</div><div class="v num" style="color:var(--bad)">D-2</div><div class="d">PO-2611-0482</div></div>
+      </div>
+      <div class="sec-h"><h3>빠른 메뉴</h3></div>
+      <div class="quick"><div><i>＋</i>구매요청</div><div><i>▣</i>발주관리</div><div><i>✓</i>입고검수</div><div><i>₩</i>전표조회</div></div>
+      <div class="sec-h"><h3>결재 대기</h3><a>전체 보기 ›</a></div>
+      <div class="card">
+        <div class="li"><span class="badge b-bad">긴급</span><div class="t"><b>서버 증설 구매요청의 건</b><small>정민수 팀장 · 오늘 마감</small></div><span class="amt">48.5M</span></div>
+        <div class="li"><span class="badge b-warn">일반</span><div class="t"><b>2026년 4분기 소모품 구매</b><small>박지후 사원 · 11/27</small></div><span class="amt">3.2M</span></div>
+        <div class="li"><span class="badge b-info">참조</span><div class="t"><b>해외 출장비 정산 보고</b><small>최유나 과장 · 11/29</small></div><span class="amt">2.1M</span></div>
+      </div>
+    </div>
+    <nav class="tabbar"><button class="on"><span>⌂</span>홈</button><button><span>✎</span>결재<i>12</i></button><button><span>▣</span>구매</button><button><span>🔔</span>알림</button><button><span>☰</span>전체</button></nav>
+  </div></div>
+
+  <!-- 2. 결재함 -->
+  <div class="col"><span>② 결재함</span>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><span>▂▄▆ 5G ▮</span></div>
+    <div class="ab"><h2>결재함</h2><button class="ib">⌕</button><button class="ib">⚙</button></div>
+    <div class="scroll">
+      <div class="seg" id="seg"><button class="on">대기 12</button><button>진행 5</button><button>완료</button><button>반려</button></div>
+      <div class="chips"><span class="chip on">전체</span><span class="chip">긴급 2</span><span class="chip">오늘 마감 3</span><span class="chip">구매</span><span class="chip">비용</span></div>
+      <div class="card doc"><div class="top"><span class="badge b-bad">긴급</span><small class="due">오늘 18:00 마감</small></div>
+        <h4>서버 증설 구매요청의 건</h4>
+        <div class="meta"><span>정민수 팀장 · 개발본부<br>PR-2611-0128</span><b>48,500,000</b></div>
+        <div class="act"><button>반려</button><button class="ok">승인</button></div></div>
+      <div class="card doc"><div class="top"><span class="badge b-warn">일반</span><small>11/27 마감</small></div>
+        <h4>2026년 4분기 소모품 구매</h4>
+        <div class="meta"><span>박지후 사원 · 구매팀<br>PR-2611-0127</span><b>3,260,000</b></div>
+        <div class="act"><button>반려</button><button class="ok">승인</button></div></div>
+      <div class="card doc"><div class="top"><span class="badge b-warn">일반</span><small>11/28 마감</small></div>
+        <h4>협력사 단가계약 갱신</h4>
+        <div class="meta"><span>이도윤 대리 · 구매팀<br>PR-2611-0124</span><b>—</b></div>
+        <div class="act"><button>반려</button><button class="ok">승인</button></div></div>
+    </div>
+    <nav class="tabbar"><button><span>⌂</span>홈</button><button class="on"><span>✎</span>결재<i>12</i></button><button><span>▣</span>구매</button><button><span>🔔</span>알림</button><button><span>☰</span>전체</button></nav>
+  </div></div>
+
+  <!-- 3. 구매요청 조회 -->
+  <div class="col"><span>③ 구매요청 조회</span>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><span>▂▄▆ 5G ▮</span></div>
+    <div class="ab"><button class="ib">‹</button><h2>구매요청 조회</h2><button class="ib">⎙</button></div>
+    <div class="scroll">
+      <div class="search">⌕ 요청명, 문서번호, 요청자</div>
+      <div class="chips"><span class="chip on">2026.11 ▾</span><span class="chip">부서 ▾</span><span class="chip">상태 ▾</span><span class="chip">내 요청</span></div>
+      <div class="sum"><span>총 <b class="num">128</b>건</span><span>최신순 ▾</span></div>
+      <div class="card pr"><div class="top"><span class="no">PR-2611-0128</span><span class="badge b-info">결재중</span></div><h4>서버 증설 구매요청</h4>
+        <dl class="kv"><dt>요청자</dt><dd>정민수 · 개발본부</dd><dt>요청일</dt><dd class="num">2026-11-26</dd><dt>금액</dt><dd class="m">48,500,000원</dd></dl></div>
+      <div class="card pr"><div class="top"><span class="no">PR-2611-0127</span><span class="badge b-info">결재중</span></div><h4>4분기 소모품 구매</h4>
+        <dl class="kv"><dt>요청자</dt><dd>박지후 · 구매팀</dd><dt>요청일</dt><dd class="num">2026-11-25</dd><dt>금액</dt><dd class="m">3,260,000원</dd></dl></div>
+      <div class="card pr"><div class="top"><span class="no">PR-2611-0124</span><span class="badge b-ok">승인</span></div><h4>협력사 단가계약 갱신</h4>
+        <dl class="kv"><dt>요청자</dt><dd>이도윤 · 구매팀</dd><dt>요청일</dt><dd class="num">2026-11-24</dd><dt>금액</dt><dd class="m">—</dd></dl></div>
+      <div class="card pr"><div class="top"><span class="no">PR-2611-0118</span><span class="badge b-bad">반려</span></div><h4>생산설비 부품 교체</h4>
+        <dl class="kv"><dt>요청자</dt><dd>강태오 · 생산본부</dd><dt>요청일</dt><dd class="num">2026-11-21</dd><dt>금액</dt><dd class="m">27,400,000원</dd></dl></div>
+    </div>
+    <div class="fab">＋ 구매요청</div>
+    <nav class="tabbar"><button><span>⌂</span>홈</button><button><span>✎</span>결재<i>12</i></button><button class="on"><span>▣</span>구매</button><button><span>🔔</span>알림</button><button><span>☰</span>전체</button></nav>
+  </div></div>
+
+  <!-- 4. 구매요청 등록 -->
+  <div class="col"><span>④ 구매요청 등록</span>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><span>▂▄▆ 5G ▮</span></div>
+    <div class="ab"><button class="ib">×</button><h2>구매요청 등록</h2><button class="ib" style="font-size:13px;width:auto;padding:0 8px;color:var(--blue);font-weight:700">임시저장</button></div>
+    <div class="prog"><div class="tt"><span>2 / 4 단계 · <b>품목 입력</b></span><span>PR-2611-0129</span></div><div class="bar"><i></i></div></div>
+    <div class="scroll">
+      <div class="f"><label>요청명 <em>*</em></label><div class="in">2026년 4분기 서버 증설</div></div>
+      <div class="f"><label>구매 유형 <em>*</em></label><div class="in sel">일반 구매</div></div>
+      <div class="f"><label>희망 납기일 <em>*</em></label><div class="in"><span class="num">2026-12-20</span><span>📅</span></div></div>
+      <div class="f"><label>요청부서 / 요청자</label><div class="in ro">구매팀 · 김서연 과장</div></div>
+      <div class="sec-h" style="padding-top:8px"><h3>구매 품목 <span style="color:var(--faint);font-weight:400">(3)</span></h3></div>
+      <div class="card item"><div class="t"><span>랙마운트 서버 2U</span><span class="num">39,200,000</span></div><small>SVR-2U-0412 · ㈜한결테크</small><div class="q"><span>수량 4 × 9,800,000</span><b>＞</b></div></div>
+      <div class="card item"><div class="t"><span>L3 스위치 48포트 10GbE</span><span class="num">6,800,000</span></div><small>NET-SW-2410 · 대성정보통신</small><div class="q"><span>수량 2 × 3,400,000</span><b>＞</b></div></div>
+      <div class="card item"><div class="t"><span>광케이블 LC-LC 10m</span><span class="num">2,550,000</span></div><small>ACC-CBL-0033 · 대성정보통신</small><div class="q"><span>수량 25 × 102,000</span><b>＞</b></div></div>
+      <div class="add">＋ 품목 추가</div>
+    </div>
+    <div class="bottombar"><div class="tot"><span>합계 (VAT 포함)</span><b class="num">53,405,000원</b></div><div class="bs"><button class="btn">이전</button><button class="btn pri">다음 · 첨부/결재선</button></div></div>
+  </div></div>
+
+</div>
+<p class="foot">※ 가상 브랜드(ONE ERP)와 임의 데이터로 만든 UI 시안입니다. 실제 기업 로고·화면을 사용하지 않았습니다.</p>
+
+<script>
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}));
+document.querySelectorAll('.tabbar').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+</script>
+</body>
+</html>

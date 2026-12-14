@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE ERP — 업무시스템 UI 시안</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2540; --navy-2:#173558; --navy-3:#21436b;
+  --blue:#2563eb; --blue-50:#eff4ff; --blue-100:#dbe7ff;
+  --bg:#f3f5f9; --surface:#fff; --line:#e3e8f0; --line-2:#cfd7e3;
+  --text:#1b2433; --muted:#667085; --faint:#98a2b3;
+  --ok:#0e9f6e; --ok-bg:#e6f6ef; --warn:#d97706; --warn-bg:#fff4e0;
+  --bad:#dc2626; --bad-bg:#fdeaea; --info:#2563eb; --info-bg:#e8f0ff; --gray-bg:#eef1f5;
+  --radius:8px;
+  font-family:'Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:13px;color:inherit}
+.num{font-family:'Inter','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+
+/* ───── Shell ───── */
+.app{display:grid;grid-template-columns:232px 1fr;grid-template-rows:56px 1fr;height:100vh;min-width:1100px}
+.top{grid-column:1/3;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 20px;gap:24px;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;width:212px;font:700 17px 'Inter';letter-spacing:.3px}
+.brand i{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#4f8bff,#22d3ee);display:grid;place-items:center;font-style:normal;font-size:13px}
+.brand small{font:400 11px 'Noto Sans KR';opacity:.6;margin-left:2px}
+.gsearch{flex:1;max-width:520px;position:relative}
+.gsearch input{width:100%;height:34px;border-radius:8px;border:1px solid #ffffff22;background:#ffffff14;color:#fff;padding:0 12px 0 34px;outline:none}
+.gsearch input::placeholder{color:#ffffff99}
+.gsearch input:focus{background:#ffffff22;border-color:#ffffff55}
+.gsearch::before{content:'⌕';position:absolute;left:12px;top:5px;font-size:16px;opacity:.8}
+.gsearch kbd{position:absolute;right:10px;top:7px;font:500 10px 'Inter';background:#ffffff22;padding:1px 6px;border-radius:4px;opacity:.8}
+.top .grow{flex:1}
+.tbtn{position:relative;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:16px}
+.tbtn:hover{background:#ffffff1a}
+.tbtn b{position:absolute;top:3px;right:2px;min-width:16px;height:16px;border-radius:8px;background:#ef4444;font:700 10px/16px 'Inter';text-align:center;padding:0 4px}
+.me{display:flex;align-items:center;gap:10px;padding-left:16px;border-left:1px solid #ffffff22}
+.me .av{width:32px;height:32px;border-radius:50%;background:#4f8bff;display:grid;place-items:center;font-weight:700}
+.me div{line-height:1.25}.me small{display:block;opacity:.65;font-size:11px}
+
+.side{background:var(--navy-2);color:#cdd9ec;overflow:auto;padding:12px 10px}
+.side h6{font:600 10px 'Inter';letter-spacing:1.5px;color:#7f93b3;padding:10px 10px 6px;text-transform:uppercase}
+.m{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 10px;border-radius:8px;text-align:left;color:inherit}
+.m:hover{background:#ffffff12}
+.m .ic{width:20px;text-align:center;font-size:15px;opacity:.9}
+.m .arr{margin-left:auto;font-size:10px;opacity:.6;transition:.2s}
+.m.open .arr{transform:rotate(90deg)}
+.m.active{background:var(--blue);color:#fff}
+.sub{display:none;padding:2px 0 6px 40px}
+.sub.show{display:block}
+.sub button{display:block;width:100%;text-align:left;height:32px;padding:0 10px;border-radius:6px;color:#aebdd6;font-size:12.5px}
+.sub button:hover{color:#fff;background:#ffffff10}
+.sub button.on{color:#fff;font-weight:700;background:#ffffff18}
+.side .foot{margin:14px 6px 0;padding:12px;border-radius:10px;background:#ffffff0d;font-size:11.5px;color:#9fb1cf}
+.side .foot b{color:#fff;display:block;margin-bottom:2px}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.tabs{display:flex;align-items:flex-end;gap:2px;height:40px;padding:8px 16px 0;background:#e6ebf3;border-bottom:1px solid var(--line-2)}
+.tab{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 14px;border-radius:8px 8px 0 0;background:#d8e0ec;color:var(--muted);font-size:12.5px;font-weight:500;border:1px solid transparent;border-bottom:none}
+.tab:hover{background:#dfe6f1}
+.tab.on{background:var(--bg);color:var(--text);font-weight:700;border-color:var(--line-2);position:relative;top:1px;height:33px}
+.tab .x{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;font-size:12px;color:var(--faint)}
+.tab .x:hover{background:#0001;color:var(--text)}
+.view{flex:1;overflow:auto;padding:20px 24px 40px;display:none}
+.view.on{display:block}
+
+/* ───── common ───── */
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.crumb{color:var(--faint);font-size:12px;margin-bottom:4px}
+.crumb b{color:var(--muted);font-weight:500}
+h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.btn{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--line-2);background:#fff;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#1d4fd0;color:#fff}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px #1018280a}
+.card>header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0}
+.card>header h3{font-size:14px;font-weight:700}
+.card>header a{color:var(--blue);font-size:12px;cursor:pointer}
+.badge{display:inline-block;height:22px;line-height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:700}
+.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}.b-info{background:var(--info-bg);color:var(--info)}.b-gray{background:var(--gray-bg);color:var(--muted)}
+
+/* ───── Dashboard ───── */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{padding:16px;position:relative;overflow:hidden}
+.kpi .lb{color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.kpi .v{font:700 26px 'Inter';margin:6px 0 4px;letter-spacing:-.5px}
+.kpi .v small{font:500 13px 'Noto Sans KR';color:var(--muted);margin-left:3px}
+.kpi .d{font-size:12px;color:var(--muted)}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.kpi svg{position:absolute;right:12px;bottom:12px;opacity:.9}
+.kpi.alert{border-color:#f5c9a0;background:linear-gradient(#fffaf2,#fff)}
+.grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);padding:8px 16px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart{padding:6px 16px 14px}
+.list{padding:6px 8px 10px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:8px}
+.li:hover{background:var(--bg)}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{color:var(--faint);font-size:11.5px}
+.li .amt{font:600 12.5px 'Inter';color:var(--text)}
+.donutwrap{display:flex;align-items:center;gap:18px;padding:12px 16px 16px}
+.dl{flex:1;font-size:12px}
+.dl div{display:flex;align-items:center;gap:8px;padding:4px 0}
+.dl i{width:10px;height:10px;border-radius:3px}
+.dl span{margin-left:auto;font-weight:700}
+.cal{padding:6px 16px 14px;font-size:12.5px}
+.cal .ev{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cal .ev:last-child{border:none}
+.cal .dt{width:42px;text-align:center;line-height:1.2}
+.cal .dt b{display:block;font:700 16px 'Inter'}
+.cal .dt small{color:var(--faint);font-size:10.5px}
+
+/* ───── List screen ───── */
+.search{padding:16px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px 16px;align-items:end}
+.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
+.f input,.f select{width:100%;height:34px;border:1px solid var(--line-2);border-radius:7px;padding:0 10px;background:#fff;outline:none}
+.f input:focus,.f select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb22}
+.f .range{display:flex;align-items:center;gap:6px}
+.f .range span{color:var(--faint)}
+.sbtns{display:flex;gap:8px}
+.gridbox{overflow:hidden}
+.gtool{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.gtool .cnt b{color:var(--blue)}
+.gtool .r{display:flex;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse}
+th{background:#f6f8fb;color:var(--muted);font-weight:600;font-size:12px;text-align:left;padding:0 12px;height:38px;border-bottom:1px solid var(--line-2);white-space:nowrap;position:relative}
+th.r,td.r{text-align:right}
+th.c,td.c{text-align:center}
+th::after{content:'';position:absolute;right:0;top:11px;height:16px;border-right:1px solid var(--line)}
+th:last-child::after{display:none}
+td{padding:0 12px;height:42px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#f7faff}
+tbody tr.sel{background:var(--blue-50)}
+td a{color:var(--blue);font-weight:500;cursor:pointer}
+td a:hover{text-decoration:underline}
+input[type=checkbox]{width:15px;height:15px;accent-color:var(--blue)}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:var(--muted)}
+.pager .pg{display:flex;gap:4px}
+.pager .pg button{min-width:30px;height:30px;border-radius:6px;border:1px solid transparent;font:500 12.5px 'Inter'}
+.pager .pg button:hover{border-color:var(--line-2)}
+.pager .pg .on{background:var(--blue);color:#fff}
+
+/* ───── Form screen ───── */
+.steps{display:flex;gap:0;margin-bottom:16px}
+.step{flex:1;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.step:first-child{border-radius:8px 0 0 8px}.step:last-child{border-radius:0 8px 8px 0}
+.step+.step{border-left:none}
+.step i{width:24px;height:24px;border-radius:50%;background:var(--gray-bg);display:grid;place-items:center;font:700 12px 'Inter';font-style:normal}
+.step.done i{background:var(--ok);color:#fff}
+.step.cur{color:var(--text);font-weight:700;background:var(--blue-50)}
+.step.cur i{background:var(--blue);color:#fff}
+.sec{margin-bottom:14px}
+.sec>header{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec .body{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
+.f .req{color:var(--bad);margin-left:2px}
+.f .hint{font-size:11.5px;color:var(--faint);margin-top:3px}
+.f.span2{grid-column:span 2}.f.span3{grid-column:span 3}
+.f textarea{width:100%;min-height:76px;border:1px solid var(--line-2);border-radius:7px;padding:8px 10px;resize:vertical;outline:none}
+.f .ro{background:var(--bg);color:var(--muted)}
+.itemtbl td input{width:100%;height:30px;border:1px solid transparent;border-radius:5px;padding:0 8px;background:transparent;outline:none}
+.itemtbl td input:hover{border-color:var(--line-2)}
+.itemtbl td input:focus{border-color:var(--blue);background:#fff}
+.itemtbl td input.r{text-align:right}
+.sum{display:flex;justify-content:flex-end;gap:32px;padding:14px 16px;background:#f6f8fb;border-top:1px solid var(--line)}
+.sum div{text-align:right;color:var(--muted)}
+.sum b{display:block;font:700 18px 'Inter';color:var(--text)}
+.sum .tot b{color:var(--blue);font-size:22px}
+.approval{display:flex;gap:0;padding:16px}
+.ap{width:120px;flex:none;border:1px solid var(--line-2);text-align:center}
+.ap+.ap{border-left:none}
+.ap h6{background:#f6f8fb;font-weight:600;font-size:11.5px;color:var(--muted);padding:4px;border-bottom:1px solid var(--line-2)}
+.ap .nm{padding:14px 4px 6px;font-weight:700}
+.ap small{display:block;color:var(--faint);padding-bottom:10px;font-size:11px}
+.ap.mine{background:var(--blue-50)}
+.actionbar{position:sticky;bottom:-40px;margin:18px -24px -40px;padding:12px 24px;background:#ffffffee;backdrop-filter:blur(6px);border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center}
+.actionbar .l{color:var(--muted);font-size:12px}
+.actionbar .r{display:flex;gap:8px}
+.note{margin:0 24px 0;color:var(--faint);font-size:11px;text-align:center;padding:12px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand"><i>◆</i>ONE ERP<small>업무시스템</small></div>
+    <div class="gsearch"><input placeholder="메뉴, 문서번호, 거래처, 사원 검색"><kbd>Ctrl K</kbd></div>
+    <div class="grow"></div>
+    <button class="tbtn" title="전자결재">✉<b>12</b></button>
+    <button class="tbtn" title="알림">🔔<b>3</b></button>
+    <button class="tbtn" title="도움말">?</button>
+    <div class="me"><div class="av">김</div><div>김서연 과장<small>구매팀 · 본사</small></div></div>
+  </header>
+
+  <aside class="side">
+    <h6>Workspace</h6>
+    <button class="m" data-go="dash"><span class="ic">▦</span>대시보드</button>
+    <button class="m"><span class="ic">✎</span>전자결재<span class="badge b-bad" style="margin-left:auto;height:18px;line-height:18px;padding:0 7px">12</span></button>
+    <h6>업무</h6>
+    <button class="m open" id="mPurchase"><span class="ic">🛒</span>구매 / 조달<span class="arr">▶</span></button>
+    <div class="sub show" id="subPurchase">
+      <button data-go="list" class="on">구매요청 조회</button>
+      <button data-go="form">구매요청 등록</button>
+      <button>발주 관리</button>
+      <button>입고 검수</button>
+      <button>거래처 평가</button>
+    </div>
+    <button class="m"><span class="ic">₩</span>재무 / 회계<span class="arr">▶</span></button>
+    <button class="m"><span class="ic">◈</span>영업 / 수주<span class="arr">▶</span></button>
+    <button class="m"><span class="ic">⚙</span>생산 / 품질<span class="arr">▶</span></button>
+    <button class="m"><span class="ic">▤</span>재고 / 물류<span class="arr">▶</span></button>
+    <button class="m"><span class="ic">☺</span>인사 / 급여<span class="arr">▶</span></button>
+    <h6>관리</h6>
+    <button class="m"><span class="ic">⛭</span>시스템 관리<span class="arr">▶</span></button>
+    <div class="foot"><b>마감 안내</b>11월 월마감은 12/3(화) 18:00까지입니다.</div>
+  </aside>
+
+  <section class="main">
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-tab="dash">대시보드<span class="x">×</span></button>
+      <button class="tab on" data-tab="list">구매요청 조회<span class="x">×</span></button>
+      <button class="tab" data-tab="form">구매요청 등록<span class="x">×</span></button>
+    </nav>
+
+    <!-- ══════════ 1. 대시보드 ══════════ -->
+    <div class="view" id="v-dash">
+      <div class="pagehead">
+        <div><div class="crumb">Workspace › <b>대시보드</b></div><h1>안녕하세요, 김서연 과장님</h1></div>
+        <div style="display:flex;gap:8px"><button class="btn">2026.11 ▾</button><button class="btn">⟳ 새로고침</button></div>
+      </div>
+
+      <div class="kpis">
+        <div class="card kpi alert"><div class="lb">내 결재 대기<span class="badge b-warn">긴급 2</span></div><div class="v num">12<small>건</small></div><div class="d">오늘 마감 <b>3건</b> · 지연 <b class="dn">1건</b></div></div>
+        <div class="card kpi"><div class="lb">이번 달 구매 금액</div><div class="v num">4.82<small>억원</small></div><div class="d">전월 대비 <span class="up">▲ 8.4%</span></div>
+          <svg width="84" height="34"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="0,28 14,22 28,25 42,14 56,17 70,8 84,5"/></svg></div>
+        <div class="card kpi"><div class="lb">진행 중 발주</div><div class="v num">37<small>건</small></div><div class="d">납기 임박 <b>5건</b> · 입고 완료율 <b>82%</b></div>
+          <svg width="84" height="34"><rect x="0" y="18" width="10" height="16" rx="2" fill="#dbe7ff"/><rect x="16" y="10" width="10" height="24" rx="2" fill="#dbe7ff"/><rect x="32" y="14" width="10" height="20" rx="2" fill="#dbe7ff"/><rect x="48" y="4" width="10" height="30" rx="2" fill="#2563eb"/><rect x="64" y="12" width="10" height="22" rx="2" fill="#dbe7ff"/></svg></div>
+        <div class="card kpi"><div class="lb">예산 집행률</div><div class="v num">68.4<small>%</small></div><div class="d">연 예산 <b class="num">62.0억</b> 중 <b class="num">42.4억</b></div>
+          <svg width="40" height="40" viewBox="0 0 40 40" style="bottom:14px"><circle cx="20" cy="20" r="15" fill="none" stroke="#e3e8f0" stroke-width="5"/><circle cx="20" cy="20" r="15" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="64.4 94.2" transform="rotate(-90 20 20)" stroke-linecap="round"/></svg></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <header><h3>월별 매출 · 비용 추이</h3><a>상세 보기 ›</a></header>
+          <div class="legend"><span><i style="background:#2563eb"></i>매출</span><span><i style="background:#f59e0b"></i>비용</span><span><i style="background:#2563eb33"></i>영업이익</span></div>
+          <div class="chart">
+            <svg viewBox="0 0 700 250" width="100%" height="250">
+              <g stroke="#e3e8f0" stroke-width="1">
+                <line x1="44" y1="20" x2="690" y2="20"/><line x1="44" y1="70" x2="690" y2="70"/><line x1="44" y1="120" x2="690" y2="120"/><line x1="44" y1="170" x2="690" y2="170"/><line x1="44" y1="220" x2="690" y2="220" stroke="#cfd7e3"/>
+              </g>
+              <g fill="#98a2b3" font-size="11" font-family="Inter"><text x="34" y="24" text-anchor="end">60</text><text x="34" y="74" text-anchor="end">45</text><text x="34" y="124" text-anchor="end">30</text><text x="34" y="174" text-anchor="end">15</text><text x="34" y="224" text-anchor="end">0</text></g>
+              <path d="M70,150 L140,132 L210,138 L280,110 L350,96 L420,88 L490,70 L560,76 L630,50 L630,220 L70,220Z" fill="#2563eb14"/>
+              <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="70,150 140,132 210,138 280,110 350,96 420,88 490,70 560,76 630,50"/>
+              <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="0" points="70,176 140,170 210,168 280,154 350,150 420,142 490,138 560,130 630,120"/>
+              <g fill="#fff" stroke="#2563eb" stroke-width="2"><circle cx="70" cy="150" r="3.5"/><circle cx="140" cy="132" r="3.5"/><circle cx="210" cy="138" r="3.5"/><circle cx="280" cy="110" r="3.5"/><circle cx="350" cy="96" r="3.5"/><circle cx="420" cy="88" r="3.5"/><circle cx="490" cy="70" r="3.5"/><circle cx="560" cy="76" r="3.5"/><circle cx="630" cy="50" r="5" fill="#2563eb"/></g>
+              <g fill="#667085" font-size="11" font-family="Inter" text-anchor="middle"><text x="70" y="240">3월</text><text x="140" y="240">4월</text><text x="210" y="240">5월</text><text x="280" y="240">6월</text><text x="350" y="240">7월</text><text x="420" y="240">8월</text><text x="490" y="240">9월</text><text x="560" y="240">10월</text><text x="630" y="240" font-weight="700" fill="#2563eb">11월</text></g>
+              <g transform="translate(476,2)"><rect width="124" height="46" rx="8" fill="#0f2540"/><text x="12" y="19" fill="#9fb1cf" font-size="11">2026.11 매출</text><text x="12" y="38" fill="#fff" font-size="15" font-weight="700" font-family="Inter">52.4억원</text></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><h3>결재 대기 문서</h3><a data-go="list">전체 보기 ›</a></header>
+          <div class="list">
+            <div class="li"><span class="badge b-bad">긴급</span><div class="t"><b>서버 증설 구매요청의 건</b><small>정민수 팀장 · 오늘 마감</small></div><span class="amt">48,500,000</span></div>
+            <div class="li"><span class="badge b-warn">일반</span><div class="t"><b>2026년 4분기 소모품 구매</b><small>박지후 사원 · 11/27</small></div><span class="amt">3,260,000</span></div>
+            <div class="li"><span class="badge b-warn">일반</span><div class="t"><b>협력사 단가계약 갱신</b><small>이도윤 대리 · 11/28</small></div><span class="amt">—</span></div>
+            <div class="li"><span class="badge b-info">참조</span><div class="t"><b>해외 출장비 정산 보고</b><small>최유나 과장 · 11/29</small></div><span class="amt">2,140,000</span></div>
+            <div class="li"><span class="badge b-info">참조</span><div class="t"><b>IT 장비 자산 등록 요청</b><small>한서진 사원 · 11/29</small></div><span class="amt">12,900,000</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card"><header><h3>부서별 예산 집행</h3></header>
+          <div class="donutwrap">
+            <svg width="130" height="130" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef1f5" stroke-width="6"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#2563eb" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="25"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#22d3ee" stroke-width="6" stroke-dasharray="26 74" stroke-dashoffset="-13"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-39"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#a78bfa" stroke-width="6" stroke-dasharray="16 84" stroke-dashoffset="-59"/>
+              <text x="21" y="20" text-anchor="middle" font-size="5" font-weight="700" fill="#1b2433" font-family="Inter">42.4억</text><text x="21" y="26" text-anchor="middle" font-size="2.8" fill="#98a2b3">총 집행</text></svg>
+            <div class="dl"><div><i style="background:#2563eb"></i>개발본부<span class="num">38%</span></div><div><i style="background:#22d3ee"></i>생산본부<span class="num">26%</span></div><div><i style="background:#f59e0b"></i>영업본부<span class="num">20%</span></div><div><i style="background:#a78bfa"></i>경영지원<span class="num">16%</span></div></div>
+          </div></div>
+        <div class="card"><header><h3>납기 임박 발주</h3><a>더 보기 ›</a></header>
+          <div class="list">
+            <div class="li"><div class="t"><b>PO-2611-0482 · 서버 랙</b><small>㈜한결테크 · 납기 11/28</small></div><span class="badge b-bad">D-2</span></div>
+            <div class="li"><div class="t"><b>PO-2611-0475 · 네트워크 장비</b><small>대성정보통신 · 납기 11/29</small></div><span class="badge b-warn">D-3</span></div>
+            <div class="li"><div class="t"><b>PO-2611-0461 · 포장 자재</b><small>세진산업 · 납기 12/02</small></div><span class="badge b-info">D-6</span></div>
+          </div></div>
+        <div class="card"><header><h3>일정 · 공지</h3></header>
+          <div class="cal">
+            <div class="ev"><div class="dt"><b>27</b><small>수</small></div><div>협력사 정기 평가 회의<br><small style="color:var(--faint)">14:00 · 회의실 3B</small></div></div>
+            <div class="ev"><div class="dt"><b>29</b><small>금</small></div><div>[공지] 월마감 일정 안내<br><small style="color:var(--faint)">경영지원팀</small></div></div>
+            <div class="ev"><div class="dt"><b>03</b><small>화</small></div><div>11월 월마감 (18:00)<br><small style="color:var(--faint)">전 부서 전표 확정</small></div></div>
+          </div></div>
+      </div>
+    </div>
+
+    <!-- ══════════ 2. 구매요청 조회 ══════════ -->
+    <div class="view on" id="v-list">
+      <div class="pagehead">
+        <div><div class="crumb">업무 › 구매 / 조달 › <b>구매요청 조회</b></div><h1>구매요청 조회</h1></div>
+        <div style="display:flex;gap:8px"><button class="btn">⎙ 인쇄</button><button class="btn pri" data-go="form">＋ 구매요청 등록</button></div>
+      </div>
+
+      <div class="card search">
+        <div class="f"><label>요청일자</label><div class="range"><input type="text" value="2026-11-01"><span>~</span><input type="text" value="2026-11-26"></div></div>
+        <div class="f"><label>요청부서</label><select><option>전체</option><option>구매팀</option><option>개발본부</option><option>생산본부</option></select></div>
+        <div class="f"><label>진행상태</label><select><option>전체</option><option>결재중</option><option>승인</option><option>반려</option><option>발주완료</option></select></div>
+        <div class="f"><label>요청자 / 문서번호</label><input placeholder="이름 또는 문서번호"></div>
+        <div class="sbtns"><button class="btn pri">조회</button><button class="btn">초기화</button></div>
+      </div>
+
+      <div class="card gridbox">
+        <div class="gtool">
+          <div class="cnt">총 <b class="num">128</b>건 <span style="color:var(--faint);margin-left:8px">선택 <b class="num" id="selCnt" style="color:var(--text)">1</b>건</span></div>
+          <div class="r"><select class="btn sm" style="padding:0 8px"><option>20건씩 보기</option><option>50건씩 보기</option></select><button class="btn sm">⇩ 엑셀</button><button class="btn sm">⚙ 컬럼 설정</button></div>
+        </div>
+        <table>
+          <thead><tr>
+            <th style="width:40px" class="c"><input type="checkbox"></th>
+            <th style="width:56px" class="c">No</th><th>문서번호</th><th>요청명</th><th>요청부서</th><th>요청자</th>
+            <th class="c">요청일</th><th class="r">금액(원)</th><th class="c">진행상태</th><th class="c">결재선</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="pager">
+          <span>1–8 / 128</span>
+          <div class="pg"><button>‹</button><button class="on">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>…</button><button>16</button><button>›</button></div>
+          <span>Page <b class="num">1</b> / 16</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 3. 구매요청 등록 ══════════ -->
+    <div class="view" id="v-form">
+      <div class="pagehead">
+        <div><div class="crumb">업무 › 구매 / 조달 › <b>구매요청 등록</b></div><h1>구매요청 등록</h1></div>
+        <div style="color:var(--faint);font-size:12px">문서번호 <b class="num" style="color:var(--muted)">PR-2611-0129 (자동채번)</b></div>
+      </div>
+
+      <div class="steps">
+        <div class="step done"><i>✓</i>기본 정보</div>
+        <div class="step cur"><i>2</i>품목 입력</div>
+        <div class="step"><i>3</i>첨부 · 결재선</div>
+        <div class="step"><i>4</i>검토 및 상신</div>
+      </div>
+
+      <div class="card sec">
+        <header><h3>기본 정보</h3></header>
+        <div class="body">
+          <div class="f"><label>요청명<span class="req">*</span></label><input value="2026년 4분기 서버 증설"></div>
+          <div class="f"><label>요청부서</label><input class="ro" value="구매팀" readonly></div>
+          <div class="f"><label>요청자</label><input class="ro" value="김서연 과장" readonly></div>
+          <div class="f"><label>구매 유형<span class="req">*</span></label><select><option>일반 구매</option><option>단가계약</option><option>긴급 구매</option></select></div>
+          <div class="f"><label>희망 납기일<span class="req">*</span></label><input value="2026-12-20"></div>
+          <div class="f"><label>예산 항목<span class="req">*</span></label><select><option>IT 인프라 / 서버</option></select><div class="hint">잔여 예산 <b class="num">1,240,000,000</b>원</div></div>
+          <div class="f span3"><label>요청 사유</label><textarea>신규 서비스 오픈에 따른 처리량 증가 대응. 현 서버 CPU 평균 사용률 83%로 임계치 초과.</textarea></div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <header style="display:flex;justify-content:space-between;align-items:center"><h3>구매 품목 <span style="color:var(--faint);font-weight:400">(3)</span></h3><div style="display:flex;gap:6px"><button class="btn sm">＋ 행 추가</button><button class="btn sm">－ 행 삭제</button><button class="btn sm">⇧ 엑셀 업로드</button></div></header>
+        <table class="itemtbl">
+          <thead><tr><th class="c" style="width:40px"><input type="checkbox"></th><th class="c" style="width:48px">No</th><th style="width:130px">품목코드</th><th>품목명 / 규격</th><th style="width:150px">거래처</th><th class="r" style="width:90px">수량</th><th class="r" style="width:130px">단가(원)</th><th class="r" style="width:140px">금액(원)</th></tr></thead>
+          <tbody>
+            <tr><td class="c"><input type="checkbox"></td><td class="c num">1</td><td><input value="SVR-2U-0412"></td><td><input value="랙마운트 서버 2U · Xeon 32C / 256GB / 4TB NVMe"></td><td><input value="㈜한결테크"></td><td><input class="r num" value="4"></td><td><input class="r num" value="9,800,000"></td><td class="r num"><b>39,200,000</b></td></tr>
+            <tr><td class="c"><input type="checkbox"></td><td class="c num">2</td><td><input value="NET-SW-2410"></td><td><input value="L3 스위치 48포트 10GbE"></td><td><input value="대성정보통신"></td><td><input class="r num" value="2"></td><td><input class="r num" value="3,400,000"></td><td class="r num"><b>6,800,000</b></td></tr>
+            <tr><td class="c"><input type="checkbox"></td><td class="c num">3</td><td><input value="ACC-CBL-0033"></td><td><input value="광케이블 LC-LC 10m (OM4)"></td><td><input value="대성정보통신"></td><td><input class="r num" value="25"></td><td><input class="r num" value="102,000"></td><td class="r num"><b>2,550,000</b></td></tr>
+          </tbody>
+        </table>
+        <div class="sum"><div>공급가액<b class="num">48,550,000</b></div><div>부가세 (10%)<b class="num">4,855,000</b></div><div class="tot">합계금액<b class="num">53,405,000 원</b></div></div>
+      </div>
+
+      <div class="card sec">
+        <header><h3>결재선</h3></header>
+        <div class="approval">
+          <div class="ap mine"><h6>기안</h6><div class="nm">김서연</div><small>구매팀 과장</small></div>
+          <div class="ap"><h6>검토</h6><div class="nm">정민수</div><small>구매팀 팀장</small></div>
+          <div class="ap"><h6>승인</h6><div class="nm">오지원</div><small>경영지원 본부장</small></div>
+          <div class="ap" style="width:auto;flex:1;border:1px dashed var(--line-2);display:grid;place-items:center;color:var(--blue);background:#fafcff;cursor:pointer;border-left:1px dashed var(--line-2)"><span>＋ 결재자 추가</span></div>
+        </div>
+      </div>
+
+      <div class="actionbar">
+        <div class="l">마지막 저장 14:32 · 필수 항목 <b style="color:var(--ok)">모두 입력됨</b></div>
+        <div class="r"><button class="btn">취소</button><button class="btn">임시 저장</button><button class="btn">미리보기</button><button class="btn pri">결재 상신</button></div>
+      </div>
+    </div>
+
+    <div class="note">※ 가상 브랜드(ONE ERP)와 임의 데이터로 만든 UI 시안입니다. 실제 기업 로고·화면을 사용하지 않았습니다.</div>
+  </section>
+</div>
+
+<script>
+const data=[
+ ['PR-2611-0128','서버 증설 구매요청','개발본부','정민수',  '2026-11-26','48,500,000','결재중','b-info'],
+ ['PR-2611-0127','4분기 소모품 구매','구매팀','박지후',     '2026-11-25','3,260,000','결재중','b-info'],
+ ['PR-2611-0124','협력사 단가계약 갱신','구매팀','이도윤',   '2026-11-24','—','승인','b-ok'],
+ ['PR-2611-0121','IT 장비 자산 등록','경영지원','한서진',    '2026-11-22','12,900,000','발주완료','b-gray'],
+ ['PR-2611-0118','생산설비 부품 교체','생산본부','강태오',   '2026-11-21','27,400,000','반려','b-bad'],
+ ['PR-2611-0115','포장 자재 대량 구매','생산본부','윤하늘',  '2026-11-19','8,150,000','승인','b-ok'],
+ ['PR-2611-0112','해외 출장 항공권','영업본부','최유나',    '2026-11-18','2,140,000','발주완료','b-gray'],
+ ['PR-2611-0109','사무용 가구 교체','경영지원','송지안',    '2026-11-15','5,820,000','승인','b-ok'],
+];
+const lines=['3','2','3','2','3','2','2','3'];
+const tb=document.getElementById('rows');
+tb.innerHTML=data.map((d,i)=>`<tr class="${i===0?'sel':''}"><td class="c"><input type="checkbox" ${i===0?'checked':''}></td>
+<td class="c num" style="color:var(--faint)">${i+1}</td><td class="num"><a>${d[0]}</a></td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td>
+<td class="c num">${d[4]}</td><td class="r num">${d[5]}</td><td class="c"><span class="badge ${d[7]}">${d[6]}</span></td>
+<td class="c" style="color:var(--muted)">${lines[i]}단계</td></tr>`).join('');
+tb.addEventListener('change',e=>{
+  if(e.target.type!=='checkbox')return;
+  e.target.closest('tr').classList.toggle('sel',e.target.checked);
+  document.getElementById('selCnt').textContent=tb.querySelectorAll('input:checked').length;
+});
+
+// MDI 탭 / 메뉴 전환
+function go(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
+  document.querySelectorAll('.sub button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.querySelector('.m[data-go="dash"]').classList.toggle('active',id==='dash');
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
+  const t=e.target.closest('.tab'); if(t&&!e.target.closest('.x')){go(t.dataset.tab)}
+});
+document.getElementById('mPurchase').onclick=function(){this.classList.toggle('open');document.getElementById('subPurchase').classList.toggle('show')};
+const q=new URLSearchParams(location.search).get('v'); if(q) go(q);
+</script>
+</body>
+</html>
