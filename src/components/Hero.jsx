@@ -92,7 +92,7 @@ const Grid = styled.div`
 const Inner = styled.div`
   position: relative; z-index: 1; width: 100%; max-width: 1136px; margin: 0 auto;
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center;
-  @media (max-width: 960px) { grid-template-columns: 1fr; }
+  @media (max-width: 1150px) { grid-template-columns: minmax(0, 1fr); }
 `
 const Intro = styled.div`animation: ${fadeUp} .7s ease both;`
 const Eyebrow = styled.p`
@@ -135,14 +135,14 @@ const Stats = styled.div`
 `
 
 const Split = styled.div`
-  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
   background: var(--surface); box-shadow: var(--shadow-lg);
   animation: ${fadeUp} .9s .15s ease both;
-  @media (max-width: 560px) { grid-template-columns: 1fr; }
+  @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); }
 `
 const Pane = styled.div`
-  position: relative; padding: 1.4rem; min-height: 340px;
+  position: relative; padding: 1.4rem 1rem; min-height: 340px;
   background: ${p => p.$side === 'design' ? 'var(--bg-alt)' : '#0d1117'};
 `
 const PaneTag = styled.span`
@@ -171,7 +171,7 @@ const Cursor = styled.span`
   padding: 3px 8px; border-radius: 0 8px 8px 8px; animation: ${bob} 3s ease-in-out infinite;
 `
 const Code = styled.pre`
-  font: .68rem/1.85 var(--font-mono); color: #c9d1d9; white-space: pre; overflow: hidden; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  font: .64rem/1.9 var(--font-mono); color: #c9d1d9; white-space: pre; overflow: hidden; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
   .k { color: #ff7b72 } .s { color: #a5d6ff } .c { color: #8b949e } .n { color: #79c0ff }
 `
 const Line = styled.div`
