@@ -120,7 +120,7 @@ export const projects = [
   {
     id: 1, category: 'website',
     title: '메카테크놀로지 홈페이지',
-    desc: 'Bootstrap을 활용한 반응형 사이트 제작·퍼블리싱. 메인 히어로, Success Story 타임라인, 지도 연동, 푸터 구성.',
+    desc: 'Bootstrap을 활용한 반응형 사이트 제작·퍼블리싱. 메인 비주얼, Success Story 타임라인, 지도 연동, 푸터 구성.',
     tools: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
     image: '/images/website-main.png',
     link: 'http://www.meccatech.co.kr/',
