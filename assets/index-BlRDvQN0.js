@@ -59,7 +59,7 @@ Please change the parent <Route path="${k}"> to <Route path="${k==="/"?"*":`${k}
 `,B4=R.div`
   position: relative; z-index: 1; width: 100%; max-width: 1136px; margin: 0 auto;
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center;
-  @media (max-width: 960px) { grid-template-columns: 1fr; }
+  @media (max-width: 1150px) { grid-template-columns: minmax(0, 1fr); }
 `,H4=R.div`animation: ${qh} .7s ease both;`,U4=R.p`
   display: inline-flex; align-items: center; gap: .6rem;
   font: 500 .78rem var(--font-mono); color: var(--text-muted);
@@ -90,13 +90,13 @@ Please change the parent <Route path="${k}"> to <Route path="${k==="/"?"*":`${k}
   b { font: 700 1.7rem var(--font-display); color: var(--text); }
   span { font: .72rem var(--font-mono); color: var(--text-muted); }
 `,Z4=R.div`
-  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
   background: var(--surface); box-shadow: var(--shadow-lg);
   animation: ${qh} .9s .15s ease both;
-  @media (max-width: 560px) { grid-template-columns: 1fr; }
+  @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); }
 `,C2=R.div`
-  position: relative; padding: 1.4rem; min-height: 340px;
+  position: relative; padding: 1.4rem 1rem; min-height: 340px;
   background: ${n=>n.$side==="design"?"var(--bg-alt)":"#0d1117"};
 `,z2=R.span`
   display: inline-block; font: 500 .66rem var(--font-mono); letter-spacing: 1px;
@@ -119,7 +119,7 @@ Please change the parent <Route path="${k}"> to <Route path="${k==="/"?"*":`${k}
   background: #f24e1e; color: #fff; font: 600 .62rem var(--font-display);
   padding: 3px 8px; border-radius: 0 8px 8px 8px; animation: ${O4} 3s ease-in-out infinite;
 `,W4=R.pre`
-  font: .68rem/1.85 var(--font-mono); color: #c9d1d9; white-space: pre; overflow: hidden; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  font: .64rem/1.9 var(--font-mono); color: #c9d1d9; white-space: pre; overflow: hidden; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
   .k { color: #ff7b72 } .s { color: #a5d6ff } .c { color: #8b949e } .n { color: #79c0ff }
 `,I4=R.div`
   opacity: 0; animation: ${R4} .4s ease forwards; animation-delay: calc(.6s + var(--i) * .22s);
