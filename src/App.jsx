@@ -5,6 +5,7 @@ import ProjectDetail from './pages/ProjectDetail'
 import FigmaKit from './pages/FigmaKit'
 import DashKit from './pages/DashKit'
 import Ibank from './pages/Ibank'
+import McpDashboard from './pages/McpDashboard'
 import Positivus from './positivus/Landing'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path="/figma-kit" element={<FigmaKit />} />
           <Route path="/dashboard-kit" element={<DashKit />} />
           <Route path="/ibank" element={<Ibank />} />
+          <Route path="/mcp-dashboard" element={<McpDashboard />} />
           <Route path="/positivus" element={<Positivus />} />
         </Routes>
       </HashRouter>

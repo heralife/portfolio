@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { HiArrowLeft } from 'react-icons/hi'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import FigmaCompare from '../components/FigmaCompare'
 import IbankSignIn from '../ibank/IbankSignIn/IbankSignIn.jsx'
 import IbankHome from '../ibank/IbankHome/IbankHome.jsx'
 
@@ -40,6 +41,7 @@ export default function Ibank() {
             </figure>
           ))}
         </div>
+        <FigmaCompare current="api" />
         <section style={{ fontSize: 14, color: '#444', lineHeight: 1.8 }}>
           <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>어떻게 만들었나</h2>
           <ul style={{ paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 4 }}>
