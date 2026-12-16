@@ -1,0 +1,140 @@
+.ibankhomecardbankmulti-container {
+  position: relative;
+  width: 327px;
+  height: 221px;
+  outline: none;
+}
+
+.ibankhomecardbankmulti-container:focus-visible {
+  outline: 2px solid #5655b9;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* ── Back card (purple) ── */
+.ibankhomecardbankmulti-rect34 {
+  position: absolute;
+  left: 33px;
+  top: 57px;
+  width: 261px;
+  height: 164px;
+  background-color: #5655b9;
+  border-radius: 10px;
+  box-shadow: 0px 4px 30px 0px rgba(54, 41, 183, 0.07);
+  z-index: 1;
+}
+
+/* ── Middle card (red) ── */
+.ibankhomecardbankmulti-rect2 {
+  position: absolute;
+  left: 20px;
+  top: 35px;
+  width: 287px;
+  height: 178px;
+  background-color: #ff4267;
+  border-radius: 10px;
+  box-shadow: 0px 4px 30px 0px rgba(54, 41, 183, 0.07);
+  z-index: 2;
+}
+
+/* ── Front card ── */
+.ibankhomecardbankmulti-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 327px;
+  height: 204px;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.ibankhomecardbankmulti-bg {
+  position: absolute;
+  left: -24px;
+  top: -26px;
+  width: 375px;
+  height: 264px;
+  display: block;
+}
+
+.ibankhomecardbankmulti-name {
+  position: absolute;
+  left: 20px;
+  top: 21px;
+  width: 149px;
+  height: 40px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.ibankhomecardbankmulti-card-label {
+  position: absolute;
+  left: 20px;
+  top: 93px;
+  width: 143px;
+  height: 18px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ── Card number group ── */
+.ibankhomecardbankmulti-card-number {
+  position: absolute;
+  left: 16px;
+  top: 122px;
+  width: 197px;
+  height: 27px;
+}
+
+.ibankhomecardbankmulti-num-start {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 49px;
+  height: 27px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.ibankhomecardbankmulti-circles {
+  position: absolute;
+  left: 58px;
+  top: 11px;
+  width: 82px;
+  height: 5px;
+  display: block;
+}
+
+.ibankhomecardbankmulti-num-end {
+  position: absolute;
+  left: 152px;
+  top: 0;
+  width: 44px;
+  height: 27px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* ── Balance ── */
+.ibankhomecardbankmulti-balance {
+  position: absolute;
+  left: 20px;
+  top: 150px;
+  width: 110px;
+  height: 31px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  white-space: nowrap;
+}

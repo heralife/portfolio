@@ -1,0 +1,14 @@
+.ibanksigniniconsfingerprint-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.ibanksigniniconsfingerprint-svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}

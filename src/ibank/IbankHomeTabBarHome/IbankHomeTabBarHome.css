@@ -1,0 +1,76 @@
+/* IbankHomeTabBarHome.css */
+
+.ibankhometabbarhome-root {
+  position: relative;
+  width: 375px;
+  height: 91px;
+  overflow: visible;
+}
+
+/* Background rectangle with top drop-shadow */
+.ibankhometabbarhome-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 375px;
+  height: 92px;
+  background: #ffffff;
+  box-shadow: 0px -5px 30px rgba(54, 41, 183, 0.071);
+}
+
+/* Active Home pill tab — Group 266 at [40, 20] */
+.ibankhometabbarhome-home-tab {
+  position: absolute;
+  left: 40px;
+  top: 20px;
+  width: 92px;
+  height: 36px;
+  background: #3629b7;
+  border-radius: 20px;
+}
+
+/* Home icon inside pill — [14, 8] relative to Group 266 */
+.ibankhometabbarhome-home-icon {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  display: block;
+}
+
+/* "Home" label inside pill — [42, 10] relative to Group 266 */
+.ibankhometabbarhome-home-text {
+  position: absolute;
+  left: 42px;
+  top: 10px;
+  width: 36px;
+  height: 16px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* Search icon — [175, 24] */
+.ibankhometabbarhome-icon4 {
+  position: absolute;
+  left: 175px;
+  top: 24px;
+  display: block;
+}
+
+/* Icon3 — [247, 24] */
+.ibankhometabbarhome-icon3 {
+  position: absolute;
+  left: 247px;
+  top: 24px;
+  display: block;
+}
+
+/* Icon1 — [315, 24] */
+.ibankhometabbarhome-icon1 {
+  position: absolute;
+  left: 315px;
+  top: 24px;
+  display: block;
+}

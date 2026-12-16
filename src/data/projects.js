@@ -44,6 +44,15 @@ export const projects = [
     year: '2026',
   },
   {
+    id: 24, category: 'dev',
+    title: 'iBank 모바일 앱 화면 — Figma 주소로 React 변환',
+    desc: 'Figma Community의 iBank(FinPay UI Kit) 모바일 앱 디자인에서 로그인·홈 화면을 Figma 주소만으로 React로 변환했습니다. 화면을 부품 단위로 나눠 AI(LLM)가 코드로 바꾸고, 글자·도형은 Figma 값을 그대로 계산해 배치하며, 아이콘·일러스트는 SVG로 가져옵니다. 원본과 비교해 검수했지만 글꼴 두께·카드 크기 등에 작은 차이가 남아 있습니다. 디자인 출처는 Figma Community 원작자이고, 변환 도구와 페이지는 Claude Code에 지시해 구현했습니다.',
+    tools: ['React', 'Node.js', 'Figma API', 'LLM', 'SVG', 'Claude Code'],
+    image: '/images/dev-ibank.png',
+    link: '/ibank',
+    year: '2026',
+  },
+  {
     id: 21, category: 'dashboard', also: ['dev'],
     title: 'ONE ERP 업무시스템 UI 시안 — HTML → Figma 자동 생성',
     desc: '업무시스템(ERP) PC·모바일 시안을 HTML/CSS로 설계한 뒤, 같은 디자인 값을 Figma 파일로 옮기는 Figma 플러그인을 Claude Code(AI 코딩 에이전트)에 지시해 제작했습니다. 플러그인을 실행하면 색상·간격 변수, 글자 스타일 12종, 컴포넌트(Button·Badge·Input·Nav Item·Tab·KPI Card)와 PC 3종·모바일 4종 화면이 오토 레이아웃과 컴포넌트 인스턴스로 자동 생성됩니다. 시안 페이지에서 PC·모바일 시안과 플러그인 코드를 공개합니다.',
@@ -120,7 +129,7 @@ export const projects = [
   {
     id: 1, category: 'website',
     title: '메카테크놀로지 홈페이지',
-    desc: 'Bootstrap을 활용한 반응형 사이트 제작·퍼블리싱. 메인 비주얼, Success Story 타임라인, 지도 연동, 푸터 구성.',
+    desc: 'Bootstrap을 활용한 반응형 사이트 제작·퍼블리싱. 메인 비주얼, Success Story 타임라인, 지도 연동, 푸터 구성. ※ 연결된 사이트는 https 보안 연결을 지원하지 않아, 접속 시 브라우저에 "안전하지 않음" 안내가 표시될 수 있습니다.',
     tools: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
     image: '/images/website-main.png',
     link: 'http://www.meccatech.co.kr/',

@@ -1,0 +1,40 @@
+.ibankhomecategory7-root {
+  position: relative;
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0px 5px 30px 0px #0000000d;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.ibankhomecategory7-root:focus-visible {
+  outline: 2px solid #0057ff;
+  outline-offset: 2px;
+}
+
+.ibankhomecategory7-icon {
+  position: absolute;
+  top: 16px;
+  left: 36px;
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.ibankhomecategory7-label {
+  position: absolute;
+  top: 56px;
+  left: 31px;
+  width: 38px;
+  height: 32px;
+  color: #979797;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+}

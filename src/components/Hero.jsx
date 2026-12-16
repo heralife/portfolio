@@ -100,6 +100,10 @@ const Eyebrow = styled.p`
   font: 500 .78rem var(--font-mono); color: var(--text-muted);
   border: 1px solid var(--border); border-radius: 99px; padding: .4rem .9rem;
   margin-bottom: 1.8rem;
+  /* 휴대폰: 직함이 두 줄로 꺾이지 않도록 글자·여백을 줄임 */
+  @media (max-width: 480px) { font-size: .64rem; padding: .4rem .7rem; gap: .45rem; letter-spacing: -.2px; }
+  /* 좁은 화면: 두 줄이 되더라도 균형 있게 */
+  @media (max-width: 400px) { border-radius: 18px; text-wrap: balance; }
 `
 const Pulse = styled.i`
   width: 8px; height: 8px; border-radius: 50%; background: var(--code);

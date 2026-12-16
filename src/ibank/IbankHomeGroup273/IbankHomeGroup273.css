@@ -1,0 +1,45 @@
+.ibankhomegroup273-root {
+  position: relative;
+  width: 26px;
+  height: 28px;
+  display: inline-block;
+}
+
+.ibankhomegroup273-icon {
+  position: absolute;
+  left: 0px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.ibankhomegroup273-badge {
+  position: absolute;
+  left: 10px;
+  top: 0px;
+  width: 16px;
+  height: 18px;
+}
+
+.ibankhomegroup273-badge-oval {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.ibankhomegroup273-badge-text {
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 6px;
+  height: 17px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 17px;
+  white-space: nowrap;
+}

@@ -1,0 +1,16 @@
+.ibankhomesystemtabbardisplaydown-root {
+  position: relative;
+  width: 375px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.ibankhomesystemtabbardisplaydown-handle {
+  position: absolute;
+  left: 121px;
+  top: 20px;
+  width: 134px;
+  height: 5px;
+  background-color: #cacaca;
+  border-radius: 100px;
+}
